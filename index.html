@@ -275,6 +275,56 @@ body.has-strip .stage{padding-bottom:84px}
 .lang-pick{display:flex;gap:8px;justify-content:center;width:100%;max-width:320px}
 .lang-pick button{flex:1;padding:10px;border-radius:12px;border:2px solid rgba(255,255,255,.25);font-weight:700}
 .lang-pick button.sel{background:var(--indigo);border-color:var(--indigo-2)}
+.tr-box{margin-top:12px;border:1px dashed rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.tr-box summary{cursor:pointer;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;list-style:none}
+.tr-box summary::-webkit-details-marker{display:none}
+.tr-box summary::before{content:'▸';transition:transform .2s}
+.tr-box[open] summary::before{transform:rotate(90deg)}
+.tr-fields{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.tr-badge{font-size:12px;padding:3px 8px;border-radius:999px;font-weight:600}
+.tr-badge.ok{background:rgba(34,197,94,.2);color:#86EFAC}
+.tr-badge.stale{background:rgba(228,133,72,.25);color:#FDBA74}
+.tr-badge.miss{background:rgba(255,255,255,.1);color:var(--mute)}
+a.logo{color:inherit;text-decoration:none}
+.pgrid{display:grid;gap:16px;flex:1;min-height:0;height:calc(100vh - 300px);grid-auto-rows:minmax(0,1fr)}
+.pcard{position:relative;display:flex;flex-direction:column;border-radius:20px;background:var(--c);padding:8px;box-shadow:0 8px 0 rgba(0,0,0,.25);animation:slideUp .5s both;min-height:0}
+.pcard.dim{opacity:.35;filter:saturate(.4)}
+.pcard.win{outline:5px solid #fff;outline-offset:-2px;animation:winPop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes winPop{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.pimg{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;padding-top:14%}
+.pimg .noimg{font-size:64px;opacity:.6;align-self:center}
+.head{position:relative;height:100%;aspect-ratio:1;max-width:100%;animation:headbob 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.head img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;background:rgba(0,0,0,.2)}
+.head .hat{position:absolute;left:12%;width:76%;top:-30%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:hatwig 1.2s ease-in-out infinite alternate;pointer-events:none}
+.head .hat svg{width:100%;height:auto;display:block}
+@keyframes headbob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-4%)}}
+@keyframes hatwig{from{margin-top:0}to{margin-top:-3%}}
+.plab{display:flex;align-items:center;gap:10px;padding:10px 8px 4px;font-weight:700;font-size:clamp(16px,2vw,24px);position:relative;z-index:1}
+.pcnt{font-size:26px}
+.pbar{position:absolute;left:0;bottom:0;height:8px;width:0;background:rgba(255,255,255,.75);border-radius:0 0 20px 20px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.p-tile.photo{padding:10px 8px 8px;justify-content:flex-end;gap:6px;min-height:150px}
+.p-tile.photo .head{height:auto;width:72%;margin-top:18%}
+.plab2{font-size:15px}
+.thumb{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none;position:relative}
+.pslot{width:52px;height:52px;flex:none;border-radius:12px;border:3px dashed;display:grid;place-items:center;font-size:22px;overflow:hidden;background:rgba(255,255,255,.05);cursor:pointer}
+.pslot img{width:100%;height:100%;object-fit:cover}
+.match{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,14vw) minmax(0,1fr);flex:1;min-height:0;max-width:1150px;margin:0 auto;width:100%}
+.mcol{display:flex;flex-direction:column;gap:12px;justify-content:center;position:relative;z-index:1}
+.mmid{display:grid;place-items:center;font-size:42px;opacity:.5;transition:opacity .3s}
+.mitem{display:flex;align-items:center;gap:14px;padding:10px 18px;border-radius:18px;background:var(--c);font-weight:700;font-size:clamp(18px,2.2vw,28px);min-height:64px;box-shadow:0 6px 0 rgba(0,0,0,.25);animation:slideUp .45s both;transition:background .4s}
+.mitem .head.mini{height:clamp(48px,7vh,72px);width:auto;flex:none;margin-top:8px}
+.mitem .head.mini .hat{top:-34%}
+.mlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+.pmatch{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);flex:1}
+.pm-col{display:flex;flex-direction:column;gap:10px;justify-content:center;position:relative;z-index:1}
+.pm-it{display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px;background:rgba(255,255,255,.1);border:3px solid transparent;font-weight:700;font-size:15px;min-height:58px;text-align:left;transition:transform .12s,background .2s;-webkit-tap-highlight-color:transparent}
+.pm-it span{overflow:hidden;text-overflow:ellipsis}
+.pm-it.sel{border-color:#fff;transform:scale(1.05);box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.pm-it.linked{background:var(--lc)}
+#pmLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.pair-edit{flex-wrap:wrap}
+.pair-edit input{min-width:120px}
 .kbd{font-size:12px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
 @media (max-width:700px){
   body{background-attachment:scroll}
@@ -311,7 +361,7 @@ body.has-strip .stage{padding-bottom:84px}
      V2 = Supabase Realtime (même API send/on, voir commentaire)
    ========================================================= */
 
-const APP_VERSION = '2026-11-22g'; // à changer à chaque mise en ligne : les téléphones en retard se rechargent seuls
+const APP_VERSION = '2026-12-07b'; // à changer à chaque mise en ligne : les téléphones en retard se rechargent seuls
 const $ = (s, el = document) => el.querySelector(s);
 let LANG = 'fr';                                   // langue de l'interface affichée (partie en cours)
 const L = (fr, en) => LANG === 'en' ? en : fr;
@@ -343,10 +393,85 @@ const TYPES = {
   majorite:   {label:'Majorité gagne', en:'Majority wins',  icon:'🐑', help:'Pas de bonne réponse : ceux qui choisissent la réponse la plus votée marquent.'},
   minorite:   {label:'Minorité gagne', en:'Minority wins',  icon:'🦄', help:'Ceux qui choisissent la réponse la MOINS votée marquent (au moins 2 réponses différentes).'},
   sondage:    {label:'Sondage', en:'Poll',         icon:'📊', help:'Aucun point. On affiche juste les résultats du vote.'},
+  photos:     {label:'Photos (qui est-ce ?)', en:'Photos', icon:'📸', help:"Chaque réponse est une photo, affichée en grand avec un accessoire selon l'ambiance (bonnet de Noël, couronne...). Choisis comment on gagne : bonne réponse, majorité, minorité ou simple sondage."},
+  relier:     {label:'Relier (duos)', en:'Match pairs', icon:'🔗', help:"Deux colonnes à relier (ex : qui est en couple avec qui). Prénoms et/ou photos de chaque côté. Sur les téléphones, la colonne de droite est mélangée : on touche à gauche puis son duo à droite. Points au prorata des bons duos."},
   libre:      {label:'Réponse écrite', en:'Written answer',  icon:'✍️', help:"Les joueurs écrivent la réponse. Majuscules, accents et ponctuation ignorés. Tu peux accepter plusieurs variantes et tolérer les petites fautes. Bonus vitesse."},
   estimation: {label:'Estimation', en:'Estimate',      icon:'🔢', help:'Réponse chiffrée. Le plus proche gagne tout, les autres selon leur écart.'},
   panneau:    {label:'Panneau', en:'Panel',         icon:'📣', help:"Un écran de message entre deux questions (pause, blague, annonce...). Pas de réponse ni de points. Il peut afficher le classement."}
 };
+
+/* ---------------- Photos : stockage local (IndexedDB), compression, accessoires ---------------- */
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const IDB = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('quiz-party', 1); r.onupgradeneeded = () => r.result.createObjectStore('img'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  return {
+    async get(k){ try{ const db = await open(); return await new Promise(res => { const t = db.transaction('img').objectStore('img').get(k); t.onsuccess = () => res(t.result || null); t.onerror = () => res(null); }); }catch(e){ return null; } },
+    async set(k, v){ const db = await open(); return new Promise((res, rej) => { const tx = db.transaction('img', 'readwrite'); tx.objectStore('img').put(v, k); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+  };
+})();
+const IMG = {};                    // id -> image (data URL) déjà chargée
+const imgPending = {};
+function paintImg(id){ document.querySelectorAll('img[data-img]').forEach(i => { if(i.dataset.img === id && IMG[id] && i.src !== IMG[id]) i.src = IMG[id]; }); }
+async function loadImg(id){
+  if(!id || IMG[id]) return IMG[id];
+  if(imgPending[id] && Date.now() - imgPending[id] < 4000) return null; imgPending[id] = Date.now();
+  const v = await IDB.get(id); if(v){ IMG[id] = v; paintImg(id); } return v;
+}
+function requestImgs(ids){             // côté joueur : demande les photos manquantes au grand écran
+  const now = Date.now(), need = [...new Set(ids)].filter(id => id && !IMG[id] && !(imgPending[id] && now - imgPending[id] < 5000));
+  if(!need.length || !transport) return;
+  need.forEach(id => imgPending[id] = now);
+  transport.send({kind:'getimg', ids: need.slice(0, 40)});
+}
+function imgSrc(id){ if(!id) return BLANK; if(!IMG[id]) (location.hash.startsWith('#join') ? requestImgs([id]) : loadImg(id)); return IMG[id] || BLANK; }
+function compressImage(file, max = 420){
+  return new Promise((res, rej) => {
+    const im = new Image(), url = URL.createObjectURL(file);
+    im.onload = () => {
+      const sz = Math.min(im.width, im.height), sx = (im.width - sz) / 2, sy = (im.height - sz) * .3; // carré, un peu vers le haut (les visages)
+      const c = document.createElement('canvas'); c.width = c.height = Math.min(max, sz);
+      c.getContext('2d').drawImage(im, sx, sy, sz, sz, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .82));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('format')); };
+    im.src = url;
+  });
+}
+// Accessoires dessinés (SVG), posés sur la tête selon l'ambiance
+const HATS = {
+  santa: '<svg viewBox="0 0 100 70"><path d="M14 58 Q36 2 84 18 Q66 30 72 58 Z" fill="#D7263D"/><path d="M30 40 Q44 22 64 22" stroke="#fff" stroke-opacity=".25" stroke-width="4" fill="none"/><rect x="6" y="50" width="76" height="15" rx="7.5" fill="#fff"/><circle cx="87" cy="19" r="9" fill="#fff"/></svg>',
+  elf: '<svg viewBox="0 0 100 70"><path d="M16 58 Q44 12 94 4 Q66 30 74 58Z" fill="#1F9D55"/><path d="M16 58 L74 58 L70 50 L20 50Z" fill="#14753F"/><path d="M10 52 l8 12 l8 -12 l8 12 l8 -12 l8 12 l8 -12 l8 12 l8 -12 l6 9 L10 64Z" fill="#B91C1C"/><circle cx="94" cy="5" r="5.5" fill="#F5C451"/></svg>',
+  antlers: '<svg viewBox="0 0 100 70"><g stroke="#8B5E3C" stroke-width="6" stroke-linecap="round" fill="none"><path d="M30 64 Q22 36 10 18 M18 34 L4 30 M14 24 L18 8"/><path d="M70 64 Q78 36 90 18 M82 34 L96 30 M86 24 L82 8"/></g><circle cx="30" cy="62" r="5" fill="#B91C1C"/><circle cx="70" cy="62" r="5" fill="#B91C1C"/></svg>',
+  party: '<svg viewBox="0 0 100 70"><path d="M32 64 L52 4 L72 64Z" fill="#8E4EC6"/><path d="M38 46 L66 46 M43 30 L61 30 M48 16 L56 16" stroke="#F5C451" stroke-width="5"/><circle cx="52" cy="5" r="6" fill="#EC4899"/></svg>',
+  tiara: '<svg viewBox="0 0 100 70"><path d="M8 62 Q50 44 92 62 L90 68 Q50 52 10 68Z" fill="#F5C451"/><path d="M20 58 L26 36 L36 52 L50 20 L64 52 L74 36 L80 58Z" fill="#F5C451" stroke="#C98A1E" stroke-width="2"/><circle cx="50" cy="38" r="5" fill="#EC4899"/><circle cx="27" cy="44" r="3" fill="#60A5FA"/><circle cx="73" cy="44" r="3" fill="#60A5FA"/><circle cx="50" cy="20" r="3.5" fill="#fff"/></svg>',
+  crown: '<svg viewBox="0 0 100 70"><path d="M14 64 L10 22 L32 42 L50 10 L68 42 L90 22 L86 64Z" fill="#F5C451" stroke="#C98A1E" stroke-width="2"/><rect x="14" y="56" width="72" height="9" fill="#E5A62B"/><circle cx="50" cy="44" r="6" fill="#E5484D"/><circle cx="30" cy="50" r="4" fill="#3E63DD"/><circle cx="70" cy="50" r="4" fill="#30A46C"/></svg>',
+  horns: '<svg viewBox="0 0 100 70"><path d="M24 64 Q8 40 18 10 Q26 38 38 56Z" fill="#DC2626"/><path d="M76 64 Q92 40 82 10 Q74 38 62 56Z" fill="#DC2626"/><path d="M18 64 Q50 52 82 64" stroke="#111" stroke-width="5" fill="none"/></svg>',
+  flames: '<svg viewBox="0 0 100 70"><path d="M18 66 Q8 44 22 26 Q24 42 32 44 Q30 22 46 6 Q46 30 56 36 Q58 20 70 16 Q66 34 80 40 Q88 30 86 22 Q98 44 84 66Z" fill="#F97316"/><path d="M30 66 Q26 52 36 44 Q38 54 46 54 Q46 40 56 32 Q58 48 68 50 Q74 44 74 40 Q82 54 72 66Z" fill="#FACC15"/></svg>',
+  headphones: '<svg viewBox="0 0 100 70"><path d="M14 56 Q14 8 50 8 Q86 8 86 56" stroke="#111827" stroke-width="7" fill="none"/><rect x="4" y="44" width="18" height="24" rx="8" fill="#D946EF"/><rect x="78" y="44" width="18" height="24" rx="8" fill="#22D3EE"/></svg>',
+  hearts: '<svg viewBox="0 0 100 70"><path d="M10 64 Q50 46 90 64" stroke="#BE123C" stroke-width="6" fill="none"/><path d="M30 54 L28 32 M70 54 L72 32" stroke="#BE123C" stroke-width="2.5"/><path d="M28 34 C14 24 18 10 28 18 C38 10 42 24 28 34Z" fill="#F43F5E"/><path d="M72 34 C58 24 62 10 72 18 C82 10 86 24 72 34Z" fill="#F43F5E"/></svg>'
+};
+const THEME_HATS = {noel:['santa','elf','antlers'], anniv:['party','tiara','crown'], hot:['horns','flames'], dance:['headphones','party'], sexy:['tiara','hearts','crown'], classique:['crown','party']};
+function hashStr(t){ let h = 7; for(const c of String(t)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function hatFor(id, theme){ const list = THEME_HATS[theme] || THEME_HATS.noel, h = hashStr(id); return {svg: HATS[list[h % list.length]], rot: (h % 25) - 12, dx: ((h >> 3) % 11) - 5}; }
+// tête animée : photo + accessoire du thème
+function headHTML(id, i, cls = ''){
+  if(!id) return '';
+  const hat = hatFor(id, CUR_THEME);
+  return `<div class="head ${cls}" style="animation-delay:${-(i * .37 + (hashStr(id) % 10) / 10).toFixed(2)}s">
+    <img data-img="${id}" src="${imgSrc(id)}" alt="">
+    <div class="hat" style="transform:translateX(${hat.dx}%) rotate(${hat.rot}deg)">${hat.svg}</div></div>`;
+}
+function quizImgIds(quiz){ const ids = []; (quiz.questions || []).forEach(q => { (q.imgs || []).forEach(x => x && ids.push(x)); (q.pairs || []).forEach(p => { if(p.li) ids.push(p.li); if(p.ri) ids.push(p.ri); }); }); return ids; }
+// ordre (mélangé, mais identique partout) de la colonne de droite
+function rightOrder(q){
+  const n = (q.pairs || []).length, a = [...Array(n).keys()]; let h = hashStr(q.id || 'x');
+  for(let i = n - 1; i > 0; i--){ h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  if(n > 1 && a.every((v, i) => v === i)) a.push(a.shift());
+  return a;
+}
+async function exportImages(quizzes){ const out = {}; for(const id of quizzes.flatMap(quizImgIds)){ const v = IMG[id] || await IDB.get(id); if(v) out[id] = v; } return out; }
+async function importImages(images){ for(const [k, v] of Object.entries(images || {})){ if(typeof v === 'string' && v.startsWith('data:image/')){ IMG[k] = v; try{ await IDB.set(k, v); }catch(e){} } } }
 
 /* ---------------- Ambiances ---------------- */
 const THEMES = {
@@ -705,6 +830,7 @@ const fmt = n => Math.round(n).toLocaleString(LANG === 'en' ? 'en-US' : 'fr-FR')
 const ord = n => LANG === 'en' ? n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({1:'st',2:'nd',3:'rd'}[n % 10] || 'th')) : (n === 1 ? '1er' : n + 'e');
 const choicesOf = q => q.type === 'vf' ? (q.choices && q.choices.length === 2 ? q.choices : ['Vrai','Faux']) : (q.choices || []);
 const isPanel = q => q && q.type === 'panneau';
+const scoreType = q => q.type === 'photos' ? (q.scoring || 'qcm') : q.type;
 const normTxt = t => String(t ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae')
   .replace(/[^a-z0-9]+/g, ' ').replace(/\b(le|la|les|l|un|une|des|du|de|d|the|a|an)\b/g, ' ').replace(/\s+/g, ' ').trim();
 function lev(a, b){ if(a === b) return 0; const m = a.length, n = b.length; if(!m) return n; if(!n) return m;
@@ -796,10 +922,11 @@ function openLibrary(saved){
       <input type="file" id="libIn" accept=".json" hidden></div>`;
     $('#libIn', bg).onchange = async e => {
       try{ const d = JSON.parse(await e.target.files[0].text());
+        await importImages(d.images);
         const arr = Array.isArray(d.library) ? d.library : Array.isArray(d) ? d : (Array.isArray(d.questions) ? [d] : null);
         if(!arr) throw 0;
         let added = 0;
-        arr.forEach(q => { q = normalizeQuiz(q); const i = LIB.findIndex(x => x.id === q.id);
+        arr.forEach(q => { delete q.images; q = normalizeQuiz(q); const i = LIB.findIndex(x => x.id === q.id);
           if(i >= 0){ if(q.updatedAt >= LIB[i].updatedAt) LIB[i] = q; } else { LIB.push(q); added++; } });
         QUIZ = LIB.find(q => q.id === QUIZ.id) || LIB[0]; saveLibrary(); draw(); toast(`${arr.length} quiz restauré(s) ✅`);
       }catch{ toast('Fichier invalide'); }
@@ -815,8 +942,8 @@ function openLibrary(saved){
     if(a === 'demo'){ QUIZ = normalizeQuiz(demoQuiz()); saveQuiz(); return close(); }
     if(a === 'open'){ QUIZ = q; saveLibrary(); return close(); }
     if(a === 'dup'){ const c = normalizeQuiz({...JSON.parse(JSON.stringify(q)), id:uid(), title: q.title + ' (copie)', updatedAt: Date.now()}); LIB.push(c); saveLibrary(); draw(); }
-    if(a === 'export') downloadJSON(q, q.title || 'quiz');
-    if(a === 'exportAll') downloadJSON({app:'quiz-party', savedAt:new Date().toISOString(), library:LIB}, 'quiz-party-sauvegarde-' + new Date().toISOString().slice(0,10));
+    if(a === 'export') exportImages([q]).then(images => downloadJSON({...q, images}, q.title || 'quiz'));
+    if(a === 'exportAll') exportImages(LIB).then(images => downloadJSON({app:'quiz-party', savedAt:new Date().toISOString(), library:LIB, images}, 'quiz-party-sauvegarde-' + new Date().toISOString().slice(0,10)));
     if(a === 'restore') $('#libIn', bg).click();
     if(a === 'del'){
       if(!confirm(`Supprimer "${q.title}" ? Cette action est définitive.`)) return;
@@ -891,7 +1018,7 @@ function renderEditor(saved){
   app.innerHTML = `
   <div class="topbar"><a href="#" class="logo">Quiz <b>Party</b></a>
     <div class="row">
-      <button class="btn ghost sm" data-a="translate">🌍 Traduire FR ⇄ EN</button>
+      <button class="btn ghost sm" data-a="translate">${langFlag(otherLang(QUIZ))} Version ${langAdj(otherLang(QUIZ))}</button>
       <button class="btn ghost sm" data-a="importText">📝 Importer du texte</button>
       <button class="btn ghost sm" data-a="import">⬆️ Importer un fichier</button>
       <button class="btn ghost sm" data-a="export">⬇️ Exporter</button>
@@ -901,7 +1028,8 @@ function renderEditor(saved){
     ${saved && saved.phase && saved.phase !== 'podium' ? `<div class="banner row"><div class="grow">Une partie <b>${esc(saved.room)}</b> est en cours (${Object.keys(saved.players||{}).length} joueurs).</div><button class="btn sm warm" data-a="resume">Reprendre</button><button class="btn sm ghost" data-a="drop">Abandonner</button></div>` : ''}
     <div class="card" style="margin-bottom:16px">
       <span class="lbl">Titre du quiz</span>
-      <input data-f="title" value="${esc(QUIZ.title)}">
+      <div class="row" style="gap:8px;flex-wrap:nowrap"><input data-f="title" value="${esc(QUIZ.title)}" class="grow">
+        <input data-f="trTitle" value="${esc(QUIZ.trTitle || '')}" placeholder="${langFlag(otherLang(QUIZ))} ${esc(QUIZ.title)}" class="grow" title="Titre ${langName(otherLang(QUIZ))}"></div>
       <div class="row" style="margin-top:14px">
         <label class="toggle"><input type="checkbox" data-f="teams" ${t.enabled ? 'checked' : ''}> Jouer en équipes</label>
         <select data-f="theme" style="width:auto;margin-left:auto" title="Ambiance">${Object.entries(THEMES).map(([k,v]) => `<option value="${k}" ${QUIZ.theme === k ? 'selected':''}>${v.label}</option>`).join('')}</select>
@@ -926,7 +1054,7 @@ function renderEditor(saved){
       <p class="type-help">Temps de lecture : la question s'affiche seule pendant ce temps avant que les réponses s'ouvrent. Changer un réglage ici l'applique à toutes les questions. Tu peux ensuite modifier une question à part : son réglage passe en <span style="color:var(--warm)">orange</span> et les autres ne bougent pas.</p>
     </div>
     ${(() => { const nq = QUIZ.questions.filter(q => !isPanel(q)).length, np = QUIZ.questions.length - nq;
-      return `<div class="row" style="margin-bottom:12px"><h2 class="grow">${nq} question${nq > 1 ? 's' : ''}${np ? ` <span class="mute" style="font-size:18px">· ${np} panneau${np > 1 ? 'x' : ''}</span>` : ''}</h2></div>`; })()}
+      return `<div class="row" style="margin-bottom:12px"><h2 class="grow">${nq} question${nq > 1 ? 's' : ''}${np ? ` <span class="mute" style="font-size:18px">· ${np} panneau${np > 1 ? 'x' : ''}</span>` : ''}</h2><span class="pill" id="trCount" data-a="translate" style="cursor:pointer">${trCountTxt()}</span></div>`; })()}
     <div id="qlist">${QUIZ.questions.map(editorCard).join('')}</div>
     <div class="row" style="margin:6px 0 30px">${Object.entries(TYPES).map(([k,v]) => `<button class="btn ghost sm" data-a="add" data-type="${k}">${v.icon} + ${v.label}</button>`).join('')}</div>
     <div class="card" style="margin-bottom:24px;border-color:rgba(228,133,72,.45)">
@@ -934,7 +1062,9 @@ function renderEditor(saved){
       <p class="type-help">En plus des panneaux placés dans la liste, prépare ici des messages à sortir seulement si besoin. Pendant la partie, le bouton <b>📣 Message</b> les affiche quand tu veux, sur le grand écran et sur les téléphones. Tu peux aussi en écrire un sur le moment.</p>
       ${QUIZ.messages.map((m, mi) => `<div class="choice-edit" style="align-items:flex-start;margin-top:10px">
         <div style="flex:1;display:flex;flex-direction:column;gap:6px"><input data-m="title" data-mi="${mi}" value="${esc(m.title)}" placeholder="Titre (ex : Pause apéro 🥂)">
-          <input data-m="body" data-mi="${mi}" value="${esc(m.body || '')}" placeholder="Message (optionnel)"></div>
+          <input data-m="body" data-mi="${mi}" value="${esc(m.body || '')}" placeholder="Message (optionnel)">
+          <div class="row" style="gap:6px;flex-wrap:nowrap"><input data-mtr="title" data-mi="${mi}" value="${esc((m.tr && m.tr.title) || '')}" placeholder="${langFlag(otherLang(QUIZ))} ${esc(m.title || 'Titre')}" class="grow" style="font-size:14px">
+          <input data-mtr="body" data-mi="${mi}" value="${esc((m.tr && m.tr.body) || '')}" placeholder="${langFlag(otherLang(QUIZ))} ${esc(m.body || 'Message')}" class="grow" style="font-size:14px"></div></div>
         <label style="padding-top:10px" title="Afficher le classement"><input type="checkbox" data-m="showBoard" data-mi="${mi}" ${m.showBoard ? 'checked' : ''}> 🏆</label>
         <button class="icon-btn" data-a="delmsg" data-mi="${mi}" title="Supprimer">✕</button></div>`).join('')}
     </div>
@@ -942,7 +1072,8 @@ function renderEditor(saved){
       <button class="btn big warm" data-a="launch">🚀 Lancer la partie</button>
     </div>
   </div>
-  <input type="file" id="fileIn" accept=".json" hidden>`;
+  <input type="file" id="fileIn" accept=".json" hidden>
+  <input type="file" id="imgIn" accept="image/*" hidden>`;
 
   app.onclick = e => {
     const b = e.target.closest('[data-a]'); if(!b) return;
@@ -958,12 +1089,17 @@ function renderEditor(saved){
     if(a === 'addmsg'){ QUIZ.messages.push({id:uid(), title:'', body:'', showBoard:false}); saveQuiz(); renderEditor(saved); }
     if(a === 'delmsg'){ QUIZ.messages.splice(+b.dataset.mi, 1); saveQuiz(); renderEditor(saved); }
     if(a === 'addc'){ if(qs[i].choices.length < 6){ qs[i].choices.push(''); saveQuiz(); renderEditor(saved); } }
-    if(a === 'delc'){ const c = +b.dataset.c; qs[i].choices.splice(c,1); qs[i].correct = qs[i].correct.filter(x => x !== c).map(x => x > c ? x-1 : x); saveQuiz(); renderEditor(saved); }
+    if(a === 'pickimg'){ PICK = {qid: qs[i].id, c: +b.dataset.c, side: b.dataset.side || null}; $('#imgIn').value = ''; $('#imgIn').click(); }
+    if(a === 'addpair'){ if(qs[i].pairs.length < 6){ qs[i].pairs.push({l:'', li:'', r:'', ri:''}); saveQuiz(); renderEditor(saved); } }
+    if(a === 'delpair'){ qs[i].pairs.splice(+b.dataset.c, 1); saveQuiz(); renderEditor(saved); }
+    if(a === 'delc'){ const c = +b.dataset.c; if(qs[i].imgs) qs[i].imgs.splice(c,1); qs[i].choices.splice(c,1); if(qs[i].tr && qs[i].tr.choices) qs[i].tr.choices.splice(c,1); qs[i].correct = qs[i].correct.filter(x => x !== c).map(x => x > c ? x-1 : x); saveQuiz(); renderEditor(saved); }
     if(a === 'library') openLibrary(saved);
-    if(a === 'export') downloadJSON(QUIZ, QUIZ.title || 'quiz');
+    if(a === 'export') exportImages([QUIZ]).then(images => downloadJSON({...QUIZ, images}, QUIZ.title || 'quiz'));
     if(a === 'import') $('#fileIn').click();
     if(a === 'importText') openImport(saved);
     if(a === 'translate') openTranslate(saved);
+    if(a === 'trq'){ const q = qs[i]; TR_OPEN.add(q.id); b.disabled = true; b.textContent = 'Traduction...';
+      fillTranslations(QUIZ, {overwrite:true, onlyIds:[q.id]}).then(() => { saveQuiz(); renderEditor(saved); }, err => { saveQuiz(); toast(err.message === 'quota' ? '⚠️ Limite gratuite atteinte aujourd\'hui' : '⚠️ Traduction impossible, vérifie la connexion'); renderEditor(saved); }); }
     if(a === 'launch') launchGame();
     if(a === 'resume'){ G = saved; G.translating = false; connectHost(); renderHost(); }
     if(a === 'drop'){ store.del('quiz-host-game'); renderEditor(null); }
@@ -988,15 +1124,34 @@ function renderEditor(saved){
     if(f === 'theme' && e.type === 'change'){ QUIZ.theme = el.value; saveQuiz(); return renderEditor(saved); }
     if(el.dataset.team != null){ QUIZ.teams.list[+el.dataset.team].name = el.value; return saveQuiz(); }
     if(f === 'title'){ QUIZ.title = el.value; return saveQuiz(); }
+    if(f === 'trTitle'){ QUIZ.trTitle = el.value; return saveQuiz(); }
+    if(el.dataset.mtr){ const m = QUIZ.messages[+el.dataset.mi]; if(!m) return; m.tr = m.tr || {title:'', body:''}; m.tr[el.dataset.mtr] = el.value; return saveQuiz(); }
+    if(el.dataset.tr){
+      const q = QUIZ.questions[i]; if(!q) return;
+      const t = q.tr = q.tr || {text:'', choices:[], accepted:[], unit:'', body:'', src: trSnap(q)};
+      if(!t.src) t.src = trSnap(q);
+      const k = el.dataset.tr;
+      if(k === 'choice'){ t.choices = t.choices || []; t.choices[+el.dataset.c] = el.value; }
+      else if(k === 'acc') t.accepted = el.value.split('/').map(x => x.trim()).filter(Boolean);
+      else t[k] = el.value;
+      if(q.type === 'vf') t.choices = vfLabels(otherLang(QUIZ));
+      t.manual = true; saveQuiz();
+      const card = el.closest('.qcard'), bd = card && card.querySelector('.tr-badge'); if(bd) bd.outerHTML = trBadge(q);
+      updateTrCount(); return;
+    }
     if(f === 'teams' && e.type === 'change'){ QUIZ.teams.enabled = el.checked; saveQuiz(); return renderEditor(saved); }
     if(f === 'teamCount' && e.type === 'change'){ const n = +el.value; const l = QUIZ.teams.list; while(l.length < n) l.push({id:uid(), ...TEAM_PRESETS[l.length]}); l.length = n; saveQuiz(); return renderEditor(saved); }
     if(isNaN(i)) return;
     const q = QUIZ.questions[i];
-    if(f === 'type' && e.type === 'change'){ const nq = newQuestion(el.value); nq.text = q.text; if(q.choices.length && !['vf','estimation','panneau','libre'].includes(el.value)) nq.choices = q.choices; QUIZ.questions[i] = nq; saveQuiz(); return renderEditor(saved); }
+    if(f === 'type' && e.type === 'change'){ const nq = newQuestion(el.value); nq.text = q.text; if(q.choices.length && !['vf','estimation','panneau','libre'].includes(el.value)) nq.choices = q.choices;
+      if(el.value === 'photos' && q.imgs) nq.imgs = q.imgs; QUIZ.questions[i] = nq; saveQuiz(); return renderEditor(saved); }
     if(f === 'text') q.text = el.value;
     if(f === 'choice') q.choices[+el.dataset.c] = el.value;
     if(f === 'acc') q.accepted[+el.dataset.c] = el.value;
+    if(f === 'pairL' && q.pairs[+el.dataset.c]) q.pairs[+el.dataset.c].l = el.value;
+    if(f === 'pairR' && q.pairs[+el.dataset.c]) q.pairs[+el.dataset.c].r = el.value;
     if(f === 'fuzzy') q.fuzzy = el.checked;
+    if(f === 'scoring' && e.type === 'change'){ q.scoring = el.value; if(el.value === 'qcm' && !q.correct.length) q.correct = [0]; saveQuiz(); return renderEditor(saved); }
     if(f === 'correct'){ const c = +el.dataset.c; if(q.type === 'vf') q.correct = [c]; else q.correct = el.checked ? [...new Set([...q.correct, c])] : q.correct.filter(x => x !== c); }
     if(f === 'body') q.body = el.value;
     if(['time','points','speed','read','board','showBoard'].includes(f)){ if(e.type !== 'change') return;
@@ -1005,15 +1160,33 @@ function renderEditor(saved){
     if(f === 'answer') q.answer = el.value === '' ? '' : +el.value;
     if(f === 'unit') q.unit = el.value;
     saveQuiz();
+    const card = el.closest('.qcard'), bd = card && card.querySelector('.tr-badge'); if(bd) bd.outerHTML = trBadge(q);
+    updateTrCount();
+  };
+  $('#imgIn').onchange = async e => {
+    const f = e.target.files[0], target = PICK; if(!f || !target) return;
+    const q = QUIZ.questions.find(x => x.id === target.qid); if(!q) return;
+    try{
+      const data = await compressImage(f), id = 'img_' + uid();
+      await IDB.set(id, data); IMG[id] = data;
+      if(target.side && q.pairs && q.pairs[target.c]) q.pairs[target.c][target.side] = id;
+      else { q.imgs = q.imgs || []; q.imgs[target.c] = id; }
+      saveQuiz(); renderEditor(saved); toast('Photo ajoutée 📸');
+    }catch(err){ toast(err.message === 'format' ? 'Format non lu par ce navigateur : utilise une photo JPG ou PNG' : 'Impossible d\'enregistrer la photo'); }
   };
   $('#fileIn').onchange = async e => {
     try{ const data = JSON.parse(await e.target.files[0].text()); if(!Array.isArray(data.questions)) throw 0;
+      await importImages(data.images); delete data.images;
       const nq = normalizeQuiz({...data, id: uid(), updatedAt: Date.now()}); // importé comme nouveau quiz
       QUIZ = nq; saveQuiz(); renderEditor(saved); toast('Quiz importé dans "Mes quiz" ✅');
     }catch{ toast('Fichier JSON invalide'); }
   };
 }
 
+function trCountTxt(){ const qs = QUIZ.questions, ok = qs.filter(q => trStatus(q) === 'ok').length, st = qs.filter(q => trStatus(q) === 'stale').length;
+  return `${langFlag(otherLang(QUIZ))} ${ok}/${qs.length} traduites${st ? ` · ⚠ ${st} à revoir` : ''}`; }
+function updateTrCount(){ const el = document.getElementById('trCount'); if(el) el.textContent = trCountTxt(); }
+let PICK = null;   // case photo en cours de choix dans l'éditeur
 function curDefaults(){ try{ return QUIZ && QUIZ.defaults; }catch(e){ return null; } } // try : QUIZ peut ne pas encore exister
 function newQuestion(type, D){
   D = {time:20, points:1000, speed:true, read:3, board:true, ...(D || curDefaults() || {})};
@@ -1024,6 +1197,8 @@ function newQuestion(type, D){
   if(type === 'sondage') Object.assign(base, {choices:['','',''], points:0, speed:false});
   if(type === 'estimation') Object.assign(base, {choices:[], answer:'', unit:'', speed:false});
   if(type === 'libre') Object.assign(base, {choices:[], correct:[], accepted:[''], fuzzy:true});
+  if(type === 'photos') Object.assign(base, {choices:['','','',''], imgs:[], correct:[0], scoring:'qcm'});
+  if(type === 'relier') Object.assign(base, {choices:[], correct:[], pairs:[0,1,2].map(() => ({l:'', li:'', r:'', ri:''})), time: Math.max(30, D.time)});
   if(type === 'panneau') Object.assign(base, {choices:[], correct:[], body:'', time:0, points:0, speed:false, read:0, showBoard:false});
   return base;
 }
@@ -1044,15 +1219,25 @@ function panelCard(q, i){
     <div class="grid2">
       <div><span class="lbl">Durée</span><select data-f="time" data-i="${i}">${[0,5,10,15,20,30,60].map(v => `<option value="${v}" ${q.time === v ? 'selected':''}>${v ? v + ' s puis suite auto' : "Jusqu'à ce que tu passes"}</option>`).join('')}</select></div>
       <div style="display:flex;align-items:flex-end;padding-bottom:10px"><label class="toggle"><input type="checkbox" data-f="showBoard" data-i="${i}" ${q.showBoard ? 'checked':''}> 🏆 Afficher le classement</label></div>
-    </div></div>`;
+    </div>${trBox(q, i)}</div>`;
 }
 
 function editorCard(q, i){
   if(isPanel(q)) return panelCard(q, i);
   const T = TYPES[q.type];
-  const hasCorrect = q.type === 'qcm' || q.type === 'vf';
+  const hasCorrect = q.type === 'qcm' || q.type === 'vf' || (q.type === 'photos' && (q.scoring || 'qcm') === 'qcm');
   const choices = choicesOf(q);
-  const choiceRows = q.type === 'libre' ? `
+  const choiceRows = q.type === 'relier' ? `
+    <span class="lbl" style="margin-top:10px">Duos à relier (sur les téléphones, la colonne de droite sera mélangée)</span>
+    ${q.pairs.map((p, pi) => `<div class="choice-edit pair-edit">
+      <button class="pslot" data-a="pickimg" data-i="${i}" data-c="${pi}" data-side="li" style="border-color:${COLORS[pi]}" title="Photo">${p.li ? `<img data-img="${p.li}" src="${imgSrc(p.li)}" alt="">` : '📷'}</button>
+      <input class="grow" data-f="pairL" data-i="${i}" data-c="${pi}" value="${esc(p.l)}" placeholder="Gauche ${pi+1} (ex : Paul)">
+      <span style="font-size:20px">⟷</span>
+      <button class="pslot" data-a="pickimg" data-i="${i}" data-c="${pi}" data-side="ri" style="border-color:${COLORS[pi]}" title="Photo">${p.ri ? `<img data-img="${p.ri}" src="${imgSrc(p.ri)}" alt="">` : '📷'}</button>
+      <input class="grow" data-f="pairR" data-i="${i}" data-c="${pi}" value="${esc(p.r)}" placeholder="Son duo (ex : Marie)">
+      ${q.pairs.length > 2 ? `<button class="icon-btn" data-a="delpair" data-i="${i}" data-c="${pi}" title="Supprimer">✕</button>` : ''}</div>`).join('')}
+    ${q.pairs.length < 6 ? `<button class="btn ghost sm" style="margin-top:8px" data-a="addpair" data-i="${i}">+ Ajouter un duo</button>` : ''}`
+  : q.type === 'libre' ? `
     <span class="lbl" style="margin-top:10px">Bonnes réponses acceptées</span>
     ${(q.accepted || ['']).map((a, ai) => `<div class="choice-edit"><div class="sw" style="background:var(--ok)">✓</div>
       <input class="grow" data-f="acc" data-i="${i}" data-c="${ai}" value="${esc(a)}" placeholder="${ai ? 'Variante acceptée (ex : orthographe, surnom...)' : 'Bonne réponse'}">
@@ -1063,8 +1248,8 @@ function editorCard(q, i){
     <div class="grid2"><div><span class="lbl">Bonne réponse (nombre)</span><input type="number" step="any" data-f="answer" data-i="${i}" value="${esc(q.answer)}"></div>
     <div><span class="lbl">Unité (optionnel)</span><input data-f="unit" data-i="${i}" value="${esc(q.unit || '')}" placeholder="km, €, ans..."></div></div>`
   : choices.map((c, ci) => `<div class="choice-edit">
-      <div class="sw" style="background:${COLORS[ci]}">${SHAPES[ci]}</div>
-      ${q.type === 'vf' ? `<div class="grow" style="padding:10px 0;font-weight:600">${c}</div>` : `<input class="grow" data-f="choice" data-i="${i}" data-c="${ci}" value="${esc(c)}" placeholder="Réponse ${ci+1}">`}
+      ${q.type === 'photos' ? `<button class="pslot" data-a="pickimg" data-i="${i}" data-c="${ci}" style="border-color:${COLORS[ci]}" title="Choisir une photo">${(q.imgs || [])[ci] ? `<img data-img="${q.imgs[ci]}" src="${imgSrc(q.imgs[ci])}" alt="">` : '📷'}</button>` : `<div class="sw" style="background:${COLORS[ci]}">${SHAPES[ci]}</div>`}
+      ${q.type === 'vf' ? `<div class="grow" style="padding:10px 0;font-weight:600">${c}</div>` : `<input class="grow" data-f="choice" data-i="${i}" data-c="${ci}" value="${esc(c)}" placeholder="${q.type === 'photos' ? 'Prénom (optionnel)' : 'Réponse ' + (ci+1)}">`}
       ${hasCorrect ? `<label><input type="${q.type === 'vf' ? 'radio' : 'checkbox'}" name="vf${q.id}" data-f="correct" data-i="${i}" data-c="${ci}" ${q.correct.includes(ci) ? 'checked' : ''}> Bonne</label>` : ''}
       ${q.type !== 'vf' && choices.length > 2 ? `<button class="icon-btn" data-a="delc" data-i="${i}" data-c="${ci}" title="Supprimer">✕</button>` : ''}
     </div>`).join('') + (q.type !== 'vf' && choices.length < 6 ? `<button class="btn ghost sm" style="margin-top:8px" data-a="addc" data-i="${i}">+ Ajouter une réponse</button>` : '');
@@ -1079,6 +1264,9 @@ function editorCard(q, i){
     </div>
     <textarea data-f="text" data-i="${i}" rows="2" placeholder="Ta question...">${esc(q.text)}</textarea>
     <p class="type-help">${T.help}</p>
+    ${q.type === 'photos' ? `<div class="row" style="margin:6px 0"><span class="lbl" style="margin:0">Comment on gagne</span>
+      <select data-f="scoring" data-i="${i}" style="width:auto">${[['qcm','🎯 Bonne réponse'],['majorite','🐑 La majorité gagne'],['minorite','🦄 La minorité gagne'],['sondage','📊 Sondage (pas de points)']].map(([k, l]) => `<option value="${k}" ${(q.scoring || 'qcm') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <span class="mute" style="font-size:13px">📷 Touche un carré pour ajouter la photo. Elle est recadrée en carré automatiquement.</span></div>` : ''}
     ${choiceRows}
     <div class="set-line"><div class="set-tag">⏱️ Questions</div><div class="set-fields">
       <div><span class="lbl">Lecture</span><select data-f="read" data-i="${i}" class="${q.read !== QUIZ.defaults.read ? 'custom' : ''}">${[0,3,5,8,10,15,20].map(v => `<option value="${v}" ${q.read === v ? 'selected':''}>${v ? v + ' s' : 'Aucune'}</option>`).join('')}</select></div>
@@ -1088,7 +1276,7 @@ function editorCard(q, i){
       ${q.type !== 'sondage' ? `<div><span class="lbl">Points</span><select data-f="points" data-i="${i}" class="${q.points !== QUIZ.defaults.points ? 'custom' : ''}">${[0,250,500,800,1000,1500,2000].map(p => `<option value="${p}" ${q.points === p ? 'selected':''}>${p}</option>`).join('')}</select></div>` : ''}
       ${q.type !== 'sondage' && q.type !== 'estimation' ? `<div class="tg"><label class="toggle" style="${q.speed !== QUIZ.defaults.speed ? 'color:var(--warm)' : ''}"><input type="checkbox" data-f="speed" data-i="${i}" ${q.speed ? 'checked':''}> ⚡ Bonus vitesse</label></div>` : ''}
       <div class="tg"><label class="toggle" style="${q.board !== QUIZ.defaults.board ? 'color:var(--warm)' : ''}"><input type="checkbox" data-f="board" data-i="${i}" ${q.board ? 'checked':''}> 🏆 Classement après</label></div>
-    </div></div></div>`;
+    </div></div>${trBox(q, i)}</div>`;
 }
 
 /* ---------- Import texte ----------
@@ -1134,6 +1322,10 @@ SONDAGE: Prochaine soirée ?
 ESTIMATION: En quelle année le premier pas sur la Lune ? [25s] [lecture 5s]
 = 1969
 
+RELIER: Qui est en couple avec qui ?
+- Paul = Marie
+- Léo = Zoé
+
 LIBRE: Quel est le prénom du Père Noël en Russie ?
 = Ded Moroz / Dedushka Moroz
 
@@ -1147,6 +1339,7 @@ Règles :
 - QCM, MAJORITE, MINORITE, SONDAGE : une réponse par ligne commençant par "-" (2 à 6 réponses). Pour un QCM, la ou les bonnes réponses commencent par "*" au lieu de "-".
 - VF : une ligne "= Vrai" ou "= Faux".
 - ESTIMATION : une ligne "= nombre", avec l'unité après si utile (ex : "= 330 m").
+- RELIER (duos à relier) : une ligne par duo "- Gauche = Droite" (ex : "- Paul = Marie"), 2 à 6 duos.
 - LIBRE (réponse écrite) : une ligne "= bonne réponse". Variantes acceptées séparées par " / " (ex : "= Ded Moroz / Dedushka Moroz").
 - Options facultatives en fin de ligne de question : [20s] pour le temps de réponse, [lecture 5s] pour le temps de lecture avant les réponses, [1000pts] pour les points, [sans vitesse] pour désactiver le bonus vitesse, [sans classement] pour ne pas afficher le classement après.
 - PANNEAU : un écran de message entre deux questions. Ligne "PANNEAU: Titre", puis le message sur les lignes suivantes. Ajoute [classement] pour afficher le classement, [10s] pour passer automatiquement.
@@ -1160,7 +1353,7 @@ Mes questions :
 `;
 
 const TYPE_ALIASES = {q:'qcm', qcm:'qcm', question:'qcm', vf:'vf', 'vrai/faux':'vf', 'vrai faux':'vf', 'vrai-faux':'vf',
-  libre:'libre', texte:'libre', ecrit:'libre', écrit:'libre', 'reponse ecrite':'libre', 'réponse écrite':'libre', panneau:'panneau', message:'panneau', pause:'panneau', majorite:'majorite', majorité:'majorite', minorite:'minorite', minorité:'minorite', sondage:'sondage', estimation:'estimation', nombre:'estimation'};
+  relier:'relier', duo:'relier', duos:'relier', paires:'relier', couples:'relier', photos:'photos', photo:'photos', libre:'libre', texte:'libre', ecrit:'libre', écrit:'libre', 'reponse ecrite':'libre', 'réponse écrite':'libre', panneau:'panneau', message:'panneau', pause:'panneau', majorite:'majorite', majorité:'majorite', minorite:'minorite', minorité:'minorite', sondage:'sondage', estimation:'estimation', nombre:'estimation'};
 
 function parseQuestionsText(raw){
   const txt = raw.trim();
@@ -1171,7 +1364,7 @@ function parseQuestionsText(raw){
     }catch(e){ return {questions:[], errors:['JSON invalide']}; }
   }
   const out = []; let cur = null;
-  const headRe = /^(?:\d+\s*[.)-]\s*)?(qcm|q|question|vf|vrai\s*[\/-]?\s*faux|majorit[ée]|minorit[ée]|sondage|estimation|nombre|panneau|message|pause|libre|texte|[ée]crit|r[ée]ponse\s+[ée]crite)\s*[:.)-]\s*(.+)$/i;
+  const headRe = /^(?:\d+\s*[.)-]\s*)?(qcm|q|question|vf|vrai\s*[\/-]?\s*faux|majorit[ée]|minorit[ée]|sondage|estimation|nombre|panneau|message|pause|photos?|relier|duos?|paires|couples|libre|texte|[ée]crit|r[ée]ponse\s+[ée]crite)\s*[:.)-]\s*(.+)$/i;
   for(let line of txt.split(/\r?\n/)){
     line = line.trim();
     if(!line) continue;
@@ -1179,7 +1372,7 @@ function parseQuestionsText(raw){
     if(h){
       const type = TYPE_ALIASES[h[1].toLowerCase().replace(/\s+/g,' ')] || 'qcm';
       let text = h[2];
-      cur = newQuestion(type); cur.choices = []; if(type === 'qcm') cur.correct = []; if(type === 'vf') cur.correct = [];
+      cur = newQuestion(type); cur.choices = []; if(type === 'photos') cur.imgs = []; if(type === 'qcm' || type === 'photos') cur.correct = []; if(type === 'vf') cur.correct = [];
       const t = text.match(/\[\s*(\d+)\s*s(?:ec)?\s*\]/i); if(t) cur.time = Math.min(120, Math.max(5, +t[1]));
       const pt = text.match(/\[\s*(\d+)\s*pts?\s*\]/i); if(pt) cur.points = +pt[1];
       if(type === 'panneau'){ if(t) cur.time = +t[1]; if(/\[\s*classement\s*\]/i.test(text)) cur.showBoard = true; }
@@ -1192,6 +1385,10 @@ function parseQuestionsText(raw){
     }
     if(cur && cur.type === 'panneau'){ cur.body = (cur.body ? cur.body + '\n' : '') + line.replace(/^[-*•]\s*/, ''); continue; }
     if(!cur){ cur = newQuestion('qcm'); cur.choices = []; cur.correct = []; cur.text = line; out.push(cur); continue; }
+    if(cur.type === 'relier'){
+      const pm = line.replace(/^[-*•]\s*/, '').match(/^(.+?)\s*(?:<->|<>|⟷|↔|->|→|=)\s*(.+)$/);
+      if(pm){ if(!cur._pairs){ cur.pairs = []; cur._pairs = 1; } if(cur.pairs.length < 6) cur.pairs.push({l:pm[1].trim(), li:'', r:pm[2].trim(), ri:''}); continue; }
+    }
     const ans = line.match(/^=\s*(.+)$/);
     if(ans){
       const v = ans[1].trim();
@@ -1206,7 +1403,7 @@ function parseQuestionsText(raw){
     if(c && cur.type !== 'vf' && cur.type !== 'estimation'){
       let label = c[2].trim(), good = /^[*✓✅+]$/.test(c[1]);
       if(/\s*\((bonne|vrai|correct)\)\s*$/i.test(label)){ good = true; label = label.replace(/\s*\((bonne|vrai|correct)\)\s*$/i, ''); }
-      if(cur.choices.length < 6){ cur.choices.push(label); if(good && cur.type === 'qcm') cur.correct.push(cur.choices.length - 1); }
+      if(cur.choices.length < 6){ cur.choices.push(label); if(good && (cur.type === 'qcm' || cur.type === 'photos')) cur.correct.push(cur.choices.length - 1); }
       continue;
     }
     cur.text += ' ' + line; // suite du texte de la question
@@ -1219,9 +1416,11 @@ function parseQuestionsText(raw){
     if(q.type === 'vf' && !q.correct.length) errors.push(`${n} : ajoute "= Vrai" ou "= Faux"`);
     if(q.type === 'estimation' && (q.answer === '' || isNaN(q.answer))) errors.push(`${n} : ajoute "= nombre"`);
     if(q.type === 'libre' && !(q.accepted || []).some(a => a.trim())) errors.push(`${n} : ajoute "= bonne réponse"`);
-    if(['qcm','majorite','minorite','sondage'].includes(q.type) && q.choices.length < 2) errors.push(`${n} : il faut au moins 2 réponses`);
+    if(['qcm','majorite','minorite','sondage','photos'].includes(q.type) && q.choices.length < 2) errors.push(`${n} : il faut au moins 2 réponses`);
     if(q.type === 'qcm' && q.choices.length >= 2 && !q.correct.length) errors.push(`${n} : marque la bonne réponse avec *`);
   });
+  out.forEach(q => delete q._pairs);
+  out.forEach((q, i) => { if(q.type === 'relier' && (q.pairs || []).filter(p => p.l || p.r).length < 2) errors.push(`Q${i+1} : il faut au moins 2 duos (ex : "- Paul = Marie")`); });
   return {questions: out, errors};
 }
 
@@ -1239,64 +1438,123 @@ async function translateText(text, from, to){
   if(+d.responseStatus !== 200) throw new Error('service');
   return trCache[key] = decodeEntities(out);
 }
-// Traduit un quiz complet (contenu uniquement) et renvoie une copie
-async function translateQuiz(src, from, to, onProgress){
-  const copy = JSON.parse(JSON.stringify(src));
-  const jobs = [];
-  const add = (obj, k) => { if(obj && typeof obj[k] === 'string' && obj[k].trim()) jobs.push({obj, k}); };
-  add(copy, 'title');
-  copy.questions.forEach(q => {
-    add(q, 'text'); add(q, 'body'); add(q, 'unit');
-    if(q.type !== 'vf') (q.choices || []).forEach((c, i) => jobs.push({obj: q.choices, k: i}));
-    (q.accepted || []).forEach((c, i) => jobs.push({obj: q.accepted, k: i}));
+/* Traductions rangées DANS le quiz (un seul quiz dans "Mes quiz") :
+   q.tr = {text, choices[], accepted[], unit, body, src, manual}
+   src = photo du texte d'origine au moment de la traduction (sert à repérer un texte modifié depuis)
+   manual = la traduction a été corrigée à la main (on ne l'écrase plus automatiquement) */
+const otherLang = quiz => (quiz.lang || 'fr') === 'fr' ? 'en' : 'fr';
+const langFlag = l => l === 'en' ? '🇬🇧' : '🇫🇷';
+const langName = l => l === 'en' ? 'anglais' : 'français';
+const langAdj = l => l === 'en' ? 'anglaise' : 'française';
+const vfLabels = l => l === 'en' ? ['True','False'] : ['Vrai','Faux'];
+const trSnap = q => JSON.stringify([q.text || '', q.type === 'vf' ? [] : (q.choices || []), q.accepted || [], q.unit || '', q.body || '']);
+function trStatus(q){ if(!q.tr || !q.tr.text) return 'missing'; return q.tr.src === trSnap(q) ? 'ok' : 'stale'; }
+function needsTr(q, overwrite){ if(overwrite) return true; const st = trStatus(q); return st === 'missing' || (st === 'stale' && !q.tr.manual); }
+
+async function fillTranslations(quiz, {overwrite = false, onlyIds = null} = {}, onProgress){
+  const from = quiz.lang || 'fr', to = otherLang(quiz), jobs = [];
+  const job = (src, set) => { if(typeof src === 'string' && src.trim()) jobs.push({src, set}); else set(src || ''); };
+  quiz.questions.forEach(q => {
+    if(onlyIds && !onlyIds.includes(q.id)) return;
+    if(!needsTr(q, overwrite)) return;
+    const t = q.tr = {text:'', choices:[], accepted:[], unit:'', body:'', src: trSnap(q), manual:false};
+    job(q.text, v => t.text = v); job(q.body, v => t.body = v); job(q.unit, v => t.unit = v);
+    if(q.type === 'vf') t.choices = vfLabels(to);
+    else (q.choices || []).forEach((c, i) => job(c, v => t.choices[i] = v));
+    (q.accepted || []).forEach((c, i) => job(c, v => t.accepted[i] = v));
   });
-  (copy.messages || []).forEach(m => { add(m, 'title'); add(m, 'body'); });
-  (copy.teams && copy.teams.list || []).forEach(t => add(t, 'name'));
-  let done = 0, failed = null;
+  if(!onlyIds){
+    if(overwrite || !quiz.trTitle) job(quiz.title, v => quiz.trTitle = v);
+    (quiz.messages || []).forEach(m => { if(overwrite || !m.tr || !m.tr.title){ m.tr = {title:'', body:''}; job(m.title, v => m.tr.title = v); job(m.body, v => m.tr.body = v); } });
+  }
+  let done = 0, failed = null; const total = jobs.length;
   const worker = async () => {
     while(jobs.length && !failed){
       const j = jobs.shift();
-      try{ const v = j.obj[j.k]; if(typeof v === 'string' && v.trim()) j.obj[j.k] = await translateText(v, from, to); }
-      catch(err){ failed = err.message || 'service'; }
-      done++; onProgress && onProgress(done);
+      try{ j.set(await translateText(j.src, from, to)); }
+      catch(err){ failed = err.message || 'service'; j.set(''); }
+      done++; onProgress && onProgress(done, total);
     }
   };
   await Promise.all([worker(), worker(), worker()]);
   saveTrCache();
-  if(failed) throw new Error(failed);
-  copy.questions.forEach((q, qi) => {
-    if(q.type === 'vf') q.choices = to === 'en' ? ['True','False'] : ['Vrai','Faux'];
-    if(q.type === 'libre'){ const orig = src.questions[qi].accepted || []; q.accepted = [...new Set([...q.accepted, ...orig].filter(x => x && x.trim()))]; }
+  if(failed){ quiz.questions.forEach(q => { if(q.tr && !q.tr.text && q.text) delete q.tr; }); throw new Error(failed); }
+  return quiz;
+}
+// construit la version traduite du quiz à partir des traductions rangées
+function buildAlt(quiz){
+  const to = otherLang(quiz), c = JSON.parse(JSON.stringify(quiz));
+  c.title = quiz.trTitle || quiz.title; c.lang = to;
+  c.questions.forEach(q => {
+    const t = q.tr || {};
+    q.text = t.text || q.text; q.body = t.body || q.body || ''; q.unit = t.unit || q.unit || '';
+    q.choices = q.type === 'vf' ? vfLabels(to) : (q.choices || []).map((x, i) => (t.choices || [])[i] || x);
+    if(q.type === 'libre') q.accepted = [...new Set([...(t.accepted || []), ...(q.accepted || [])].filter(x => x && x.trim()))];
   });
-  copy.lang = to;
-  return copy;
+  (c.messages || []).forEach(m => { if(m.tr){ m.title = m.tr.title || m.title; m.body = m.tr.body || m.body; } });
+  return c;
+}
+// recopie les traductions faites au lancement dans le quiz de la bibliothèque (pour les relire plus tard)
+function persistTranslations(filled){
+  const lq = LIB.find(x => x.id === filled.id); if(!lq) return;
+  filled.questions.forEach(fq => { const q = lq.questions.find(x => x.id === fq.id); if(q && fq.tr && (!q.tr || needsTr(q, false))) q.tr = JSON.parse(JSON.stringify(fq.tr)); });
+  if(!lq.trTitle && filled.trTitle) lq.trTitle = filled.trTitle;
+  (filled.messages || []).forEach(fm => { const m = (lq.messages || []).find(x => x.id === fm.id); if(m && fm.tr && !(m.tr && m.tr.title)) m.tr = fm.tr; });
+  saveLibrary();
 }
 
 function openTranslate(saved){
+  const to = otherLang(QUIZ), qs = QUIZ.questions;
+  const miss = qs.filter(q => trStatus(q) === 'missing').length, stale = qs.filter(q => trStatus(q) === 'stale').length;
   const bg = document.createElement('div'); bg.className = 'modal-bg';
-  bg.innerHTML = `<div class="modal" style="max-width:560px">
-    <div class="row"><h2 class="grow">🌍 Traduire le quiz</h2><button class="icon-btn" data-t="close">✕</button></div>
-    <p class="mute">Crée une copie traduite de "<b style="color:#fff">${esc(QUIZ.title)}</b>" dans Mes quiz : questions, réponses, panneaux et messages. L'original ne change pas. Relis la traduction, elle est automatique.</p>
-    <div class="row"><button class="btn warm grow" data-t="fr|en">🇫🇷 Français → 🇬🇧 Anglais</button><button class="btn grow" data-t="en|fr">🇬🇧 Anglais → 🇫🇷 Français</button></div>
+  bg.innerHTML = `<div class="modal" style="max-width:580px">
+    <div class="row"><h2 class="grow">${langFlag(to)} Version ${langAdj(to)}</h2><button class="icon-btn" data-t="close">✕</button></div>
+    <p class="mute">La traduction est rangée dans ce quiz : chaque question a sa zone "${langFlag(to)} Version ${langAdj(to)}" que tu peux relire et corriger. Elle sert quand tu choisis "${langFlag(to)}" ou "Les deux" au lancement.</p>
+    <p>${qs.length - miss - stale} / ${qs.length} traduites${miss ? ` · <b>${miss}</b> à traduire` : ''}${stale ? ` · <b style="color:var(--warm)">${stale}</b> à revoir (texte modifié depuis)` : ''}</p>
+    <div class="row"><button class="btn warm grow" data-t="fill">🌍 Traduire ce qui manque</button><button class="btn ghost grow" data-t="all">↺ Tout retraduire</button></div>
+    <p class="mute" style="font-size:13px">"Tout retraduire" écrase aussi tes corrections. "Traduire ce qui manque" garde tout ce que tu as corrigé à la main.</p>
     <div id="trProg" class="mute" style="min-height:22px"></div></div>`;
   document.body.appendChild(bg);
   let busy = false;
   bg.addEventListener('click', async e => {
     const b = e.target.closest('[data-t]'); if(e.target === bg && !busy) return bg.remove(); if(!b || busy) return;
     if(b.dataset.t === 'close') return bg.remove();
-    const [from, to] = b.dataset.t.split('|');
+    if(b.dataset.t === 'all' && !confirm('Tout retraduire ? Tes corrections manuelles seront remplacées.')) return;
     busy = true; bg.querySelectorAll('[data-t]').forEach(x => x.disabled = true);
-    const prog = $('#trProg', bg); let copy;
-    try{ copy = await translateQuiz(QUIZ, from, to, n => prog.textContent = `Traduction en cours... ${n}`); }
+    const prog = $('#trProg', bg);
+    try{ await fillTranslations(QUIZ, {overwrite: b.dataset.t === 'all'}, (n, t) => prog.textContent = `Traduction en cours... ${n} / ${t}`); }
     catch(err){
-      busy = false;
-      prog.innerHTML = err.message === 'quota' ? '⚠️ Limite gratuite du service de traduction atteinte pour aujourd\'hui. Réessaie demain ou traduis via le prompt Claude.' : '⚠️ Le service de traduction ne répond pas. Vérifie ta connexion et réessaie.';
+      busy = false; saveQuiz();
+      prog.innerHTML = err.message === 'quota' ? '⚠️ Limite gratuite du service de traduction atteinte pour aujourd\'hui. Réessaie demain ou écris la traduction à la main.' : '⚠️ Le service de traduction ne répond pas. Vérifie ta connexion et réessaie.';
       bg.querySelectorAll('[data-t]').forEach(x => x.disabled = false); return;
     }
-    busy = false;
-    const nq = normalizeQuiz({...copy, id: uid(), title: `${copy.title} (${to.toUpperCase()})`, updatedAt: Date.now()});
-    QUIZ = nq; saveQuiz(); bg.remove(); renderEditor(saved); toast(`Quiz traduit en ${to === 'en' ? 'anglais' : 'français'} ✅ (copie ouverte)`);
+    saveQuiz(); bg.remove(); renderEditor(saved); toast(`Version ${langAdj(to)} prête ✅ relis-la dans chaque question`);
   });
+}
+
+// zone "Version anglaise" dans chaque carte de question
+const TR_OPEN = new Set();
+document.addEventListener('toggle', e => { const d = e.target; if(d && d.dataset && d.dataset.trid){ d.open ? TR_OPEN.add(d.dataset.trid) : TR_OPEN.delete(d.dataset.trid); } }, true);
+function trBadge(q){ const st = trStatus(q); return st === 'ok' ? '<span class="tr-badge ok">✓ traduite</span>' : st === 'stale' ? '<span class="tr-badge stale">⚠ à revoir</span>' : '<span class="tr-badge miss">à traduire</span>'; }
+function trBox(q, i){
+  const to = otherLang(QUIZ), t = q.tr || {}, ph = x => esc(x || '');
+  let fields = '';
+  if(isPanel(q)){
+    fields = `<span class="lbl">Titre</span><input data-tr="text" data-i="${i}" value="${ph(t.text)}" placeholder="${ph(q.text)}">
+      <span class="lbl">Message</span><textarea data-tr="body" data-i="${i}" rows="2" placeholder="${ph(q.body)}">${ph(t.body)}</textarea>`;
+  } else {
+    fields = `<span class="lbl">Question</span><textarea data-tr="text" data-i="${i}" rows="2" placeholder="${ph(q.text)}">${ph(t.text)}</textarea>`;
+    if(q.type === 'libre') fields += `<span class="lbl">Bonnes réponses acceptées (séparées par /)</span><input data-tr="acc" data-i="${i}" value="${ph((t.accepted || []).filter(Boolean).join(' / '))}" placeholder="${ph((q.accepted || []).join(' / '))}">
+      <p class="type-help">Les réponses en ${langName(q.lang || (QUIZ.lang || 'fr'))} restent acceptées aussi.</p>`;
+    else if(q.type === 'estimation') fields += q.unit ? `<span class="lbl">Unité</span><input data-tr="unit" data-i="${i}" value="${ph(t.unit)}" placeholder="${ph(q.unit)}">` : '';
+    else if(q.type === 'vf') fields += `<p class="type-help">Vrai / Faux devient automatiquement ${vfLabels(to).join(' / ')}.</p>`;
+    else fields += (q.choices || []).map((c, ci) => `<div class="choice-edit"><div class="sw" style="background:${COLORS[ci]}">${SHAPES[ci]}</div><input class="grow" data-tr="choice" data-i="${i}" data-c="${ci}" value="${ph((t.choices || [])[ci])}" placeholder="${ph(c)}"></div>`).join('');
+  }
+  return `<details class="tr-box" data-trid="${q.id}" ${TR_OPEN.has(q.id) ? 'open' : ''}>
+    <summary>${langFlag(to)} Version ${langAdj(to)} ${trBadge(q)}</summary>
+    <div class="tr-fields">${fields}
+      <div class="row" style="margin-top:8px"><button class="btn ghost sm" data-a="trq" data-i="${i}">🌍 Traduire automatiquement cette ${isPanel(q) ? 'carte' : 'question'}</button>
+      ${trStatus(q) === 'stale' ? `<span class="mute" style="font-size:13px">Le texte d'origine a changé depuis la traduction.</span>` : ''}</div></div></details>`;
 }
 
 function openImport(saved){
@@ -1318,7 +1576,7 @@ function openImport(saved){
     parsed = parseQuestionsText(ta.value);
     const errByQ = new Set(parsed.errors.map(e => +e.match(/^Q(\d+)/)?.[1]));
     $('#imPrev', bg).innerHTML = parsed.questions.map((q,i) => `<div class="${errByQ.has(i+1) ? 'err' : ''}">${TYPES[q.type].icon} <b>${esc(TYPES[q.type].label)}</b> · ${esc(q.text)}
-      <span class="mute">${q.type === 'libre' ? '= ' + (q.accepted || []).map(esc).join(' / ') : q.type === 'panneau' ? esc(q.body || '') + (q.showBoard ? ' · 🏆 classement' : '') : q.type === 'estimation' ? '= ' + esc(q.answer) + ' ' + esc(q.unit||'') : q.type === 'vf' ? '= ' + (q.correct[0] === 1 ? 'Faux' : 'Vrai') : choicesOf(q).map((c,ci) => q.correct.includes(ci) && q.type === 'qcm' ? '✓ ' + esc(c) : esc(c)).join(' · ')}</span></div>`).join('')
+      <span class="mute">${q.type === 'relier' ? (q.pairs || []).map(p => esc(p.l) + ' ⟷ ' + esc(p.r)).join(' · ') : q.type === 'libre' ? '= ' + (q.accepted || []).map(esc).join(' / ') : q.type === 'panneau' ? esc(q.body || '') + (q.showBoard ? ' · 🏆 classement' : '') : q.type === 'estimation' ? '= ' + esc(q.answer) + ' ' + esc(q.unit||'') : q.type === 'vf' ? '= ' + (q.correct[0] === 1 ? 'Faux' : 'Vrai') : choicesOf(q).map((c,ci) => q.correct.includes(ci) && q.type === 'qcm' ? '✓ ' + esc(c) : esc(c)).join(' · ')}</span></div>`).join('')
       + parsed.errors.map(e => `<div class="err">⚠️ ${esc(e)}</div>`).join('');
     const ok = parsed.questions.length && !parsed.errors.length;
     $('#imAdd', bg).disabled = $('#imReplace', bg).disabled = !ok;
@@ -1346,6 +1604,17 @@ function validateQuiz(){
     if(!q.text.trim()) errs.push(`Q${n} : texte vide`);
     if(q.type === 'estimation'){ if(q.answer === '' || isNaN(+q.answer)) errs.push(`Q${n} : bonne réponse chiffrée manquante`); return; }
     if(q.type === 'libre'){ if(!(q.accepted || []).some(a => a.trim())) errs.push(`Q${n} : indique la bonne réponse`); return; }
+    if(q.type === 'relier'){
+      if((q.pairs || []).length < 2) errs.push(`Q${n} : il faut au moins 2 duos`);
+      if((q.pairs || []).some(p => (!p.l.trim() && !p.li) || (!p.r.trim() && !p.ri))) errs.push(`Q${n} : chaque duo a besoin d'un prénom ou d'une photo des deux côtés`);
+      return;
+    }
+    if(q.type === 'photos'){
+      if(q.choices.length < 2) errs.push(`Q${n} : il faut au moins 2 photos`);
+      if(q.choices.some((c, ci) => !c.trim() && !(q.imgs || [])[ci])) errs.push(`Q${n} : ajoute une photo (ou un prénom) à chaque réponse`);
+      if((q.scoring || 'qcm') === 'qcm' && !q.correct.length) errs.push(`Q${n} : coche la bonne réponse`);
+      return;
+    }
     if(q.type !== 'vf' && choicesOf(q).filter(c => c.trim()).length < 2) errs.push(`Q${n} : il faut au moins 2 réponses`);
     if(q.type !== 'vf' && choicesOf(q).some(c => !c.trim())) errs.push(`Q${n} : une réponse est vide`);
     if(q.type === 'qcm' && !q.correct.length) errs.push(`Q${n} : coche au moins une bonne réponse`);
@@ -1367,6 +1636,7 @@ function launchGame(){
 
 /* ---------- Connexion & état ---------- */
 function connectHost(){
+  quizImgIds(G.quiz).forEach(id => loadImg(id));
   if(transport) transport.close();
   transport = createTransport(G.room, 'host');
   transport.on(hostOnMsg);
@@ -1382,6 +1652,19 @@ function hostOnMsg(m){
   if(m.kind === 'join') return addPlayer(m);
   if(m.kind === 'answer') return handleAnswer(m.id, m.qi, m.value);
   if(m.kind === 'react') return onReact(m.id);
+  if(m.kind === 'getimg') return sendImgs(m.ids);
+}
+const imgSentAt = {};
+async function sendImgs(ids){
+  if(!Array.isArray(ids)) return;
+  const allowed = new Set(quizImgIds(G.quiz));
+  for(const id of ids.slice(0, 40)){
+    if(!allowed.has(id) || (imgSentAt[id] && Date.now() - imgSentAt[id] < 2500)) continue;   // évite de renvoyer la même photo en rafale
+    const data = IMG[id] || await IDB.get(id); if(!data || !transport) continue;
+    IMG[id] = data; imgSentAt[id] = Date.now();
+    transport.send({from:'host', kind:'img', id, data});
+    await new Promise(r => setTimeout(r, 40));
+  }
 }
 const lastReact = {};
 function onReact(id){
@@ -1435,10 +1718,12 @@ function publicState(){
   const q = curQ();
   return {
     from:'host', kind:'state', room:G.room, title:G.quiz.title, phase:G.phase, qi:G.qi,
-    v: APP_VERSION, lang: G.lang || 'fr', mode: G.mode || G.lang || 'fr',
+    v: APP_VERSION, imgAll: quizImgIds(G.quiz), lang: G.lang || 'fr', mode: G.mode || G.lang || 'fr',
     alt: G.alt ? {lang: G.altLang, title: G.alt.title, q: (q && G.phase !== 'lobby') ? (a => ({text:a.text, choices:choicesOf(a), unit:a.unit || '', body:a.body || '', acc0:(a.accepted || [])[0] || ''}))(G.alt.questions[G.qi]) : null} : null, total:G.quiz.questions.length, qnum: G.qi >= 0 ? qNum(G.quiz, G.qi) : 0, qtotal: qTotal(G.quiz), panelEnd: G.panelEnd || 0, overlay: G.overlay || null, theme:G.quiz.theme || 'noel', hostNow:Date.now(), deadline:G.deadline, readyEnd:G.readyEnd,
     teams: G.quiz.teams.enabled ? G.quiz.teams.list : null,
-    q: q && G.phase !== 'lobby' ? {type:q.type, text:q.text, choices:choicesOf(q), time:q.time, points:q.points, unit:q.unit || '', body:q.body || '', showBoard:!!q.showBoard} : null,
+    q: q && G.phase !== 'lobby' ? {type:q.type, scoring:q.scoring || '', imgs:q.imgs || [],
+      lefts: q.type === 'relier' ? q.pairs.map(p => ({t:p.l, img:p.li})) : null,
+      rights: q.type === 'relier' ? rightOrder(q).map(k => ({t:q.pairs[k].r, img:q.pairs[k].ri})) : null, text:q.text, choices:choicesOf(q), time:q.time, points:q.points, unit:q.unit || '', body:q.body || '', showBoard:!!q.showBoard} : null,
     answered: Object.keys(G.answers),
     reveal: (G.phase === 'reveal' || G.phase === 'leaderboard') ? G.reveal : null,
     players: ranked().map(({id,name,emoji,team,score,rank,lastGain,lastOk,streak}) => ({id,name,emoji,team,score,rank,lastGain,lastOk,streak})),
@@ -1480,9 +1765,10 @@ function scheduleBots(q){
     botTimers.push(setTimeout(() => {
       let v;
       const n = choicesOf(q).length;
-      if(q.type === 'libre'){ const acc = q.accepted.filter(Boolean); v = Math.random() < .55 ? acc[0] : ['Je sais pas','Paris','Zut','Bonne question'][Math.floor(Math.random()*4)]; }
+      if(q.type === 'relier'){ const ord = rightOrder(q), n = q.pairs.length; v = [...Array(n).keys()].map(i => Math.random() < .5 ? ord.indexOf(i) : Math.floor(Math.random() * n)); }
+      else if(q.type === 'libre'){ const acc = q.accepted.filter(Boolean); v = Math.random() < .55 ? acc[0] : ['Je sais pas','Paris','Zut','Bonne question'][Math.floor(Math.random()*4)]; }
       else if(q.type === 'estimation'){ const a = +q.answer; v = Math.round(a + (Math.random() - .5) * Math.max(10, Math.abs(a) * .3)); }
-      else if((q.type === 'qcm' || q.type === 'vf') && Math.random() < .6) v = q.correct[0];
+      else if((scoreType(q) === 'qcm' || q.type === 'vf') && Math.random() < .6) v = q.correct[0];
       else v = Math.floor(Math.random() * n);
       handleAnswer(p.id, G.qi, v);
     }, delay));
@@ -1493,6 +1779,7 @@ function handleAnswer(pid, qi, value){
   const q = curQ();
   if(q.type === 'estimation'){ value = +value; if(!isFinite(value)) return; }
   else if(q.type === 'libre'){ value = String(value ?? '').trim().slice(0, 60); if(!value) return; }
+  else if(q.type === 'relier'){ const n = q.pairs.length; if(!Array.isArray(value) || value.length !== n || value.some(x => !Number.isInteger(x) || x < -1 || x >= n)) return; value = value.slice(); }
   else { value = +value; if(!(value >= 0 && value < choicesOf(q).length)) return; }
   G.answers[pid] = {value, ms: Date.now() - G.qStart};
   beep(520 + Object.keys(G.answers).length * 30, .05, 'square', .03);
@@ -1512,6 +1799,14 @@ function computeReveal(q, answers){
     list.forEach(x => { const ok = x.d === best; gains[x.pid] = {pts: ok ? P : Math.round(P * .7 * Math.max(0, 1 - x.d / range)), ok, value:x.v, diff:x.d}; });
     return {type:q.type, counts:[], winners:[], gains, target, unit:q.unit || '', closest: list.slice(0,5).map(x => ({pid:x.pid, v:x.v, d:x.d}))};
   }
+  if(q.type === 'relier'){
+    const n = q.pairs.length, ord = rightOrder(q), pairOk = Array(n).fill(0);
+    Object.entries(answers).forEach(([pid, a]) => {
+      let good = 0; for(let i = 0; i < n; i++) if(ord[a.value[i]] === i){ good++; pairOk[i]++; }
+      gains[pid] = {pts: Math.round(speedPts(a.ms) * good / n), ok: good === n, value: a.value, ms: a.ms, good, n};
+    });
+    return {type:'relier', counts:[], winners:[], gains, ord, pairOk, total: Object.keys(answers).length};
+  }
   if(q.type === 'libre'){
     const acc = (q.accepted || []).filter(a => a.trim()), groups = {};
     Object.entries(answers).forEach(([pid,a]) => {
@@ -1521,18 +1816,18 @@ function computeReveal(q, answers){
     });
     return {type:q.type, counts:[], winners:[], gains, accepted:acc, given: Object.values(groups).sort((a,b) => b.n - a.n).slice(0, 8)};
   }
-  const counts = Array(n).fill(0);
+  const counts = Array(n).fill(0), st = scoreType(q);
   Object.values(answers).forEach(a => counts[a.value]++);
   let winners = [];
-  if(q.type === 'qcm' || q.type === 'vf') winners = q.correct.slice();
-  if(q.type === 'majorite'){ const m = Math.max(0, ...counts); if(m > 0) winners = counts.flatMap((c,i) => c === m ? [i] : []); }
-  if(q.type === 'minorite'){ const used = counts.filter(c => c > 0); if(used.length >= 2){ const m = Math.min(...used); winners = counts.flatMap((c,i) => c === m ? [i] : []); } }
+  if(st === 'qcm' || st === 'vf') winners = q.correct.slice();
+  if(st === 'majorite'){ const m = Math.max(0, ...counts); if(m > 0) winners = counts.flatMap((c,i) => c === m ? [i] : []); }
+  if(st === 'minorite'){ const used = counts.filter(c => c > 0); if(used.length >= 2){ const m = Math.min(...used); winners = counts.flatMap((c,i) => c === m ? [i] : []); } }
   Object.entries(answers).forEach(([pid,a]) => {
-    if(q.type === 'sondage'){ gains[pid] = {pts:0, ok:null, value:a.value}; return; }
+    if(st === 'sondage'){ gains[pid] = {pts:0, ok:null, value:a.value}; return; }
     const ok = winners.includes(a.value);
     gains[pid] = {pts: ok ? speedPts(a.ms) : 0, ok, value:a.value, ms:a.ms};
   });
-  return {type:q.type, counts, winners, gains};
+  return {type:st, photos: q.type === 'photos', counts, winners, gains};
 }
 
 function doReveal(){
@@ -1544,7 +1839,7 @@ function doReveal(){
   Object.values(G.players).forEach(p => {
     const g = G.reveal.gains[p.id];
     let gain = 0;
-    if(q.type === 'sondage'){ p.lastOk = null; }
+    if(scoreType(q) === 'sondage'){ p.lastOk = null; }
     else if(g && g.ok){ p.streak++; gain = g.pts + (P_streakBonus(p.streak, q)); p.lastOk = true; }
     else { p.streak = 0; gain = g ? g.pts : 0; p.lastOk = g ? false : 'none'; }
     p.lastGain = gain; p.score += gain;
@@ -1655,17 +1950,21 @@ async function setGameLang(mode){
   const game = G;
   G.translating = true; changed();
   try{
-    const tq = await translateQuiz(src, srcLang, other, n => { const el = $('#langProg'); if(el) el.textContent = `Traduction du quiz... ${n}`; });
+    // utilise les traductions rangées dans le quiz ; ne traduit automatiquement que ce qui manque
+    const filled = JSON.parse(JSON.stringify(src));
+    await fillTranslations(filled, {}, (n, t) => { const el = $('#langProg'); if(el) el.textContent = `Traduction du quiz... ${n} / ${t}`; });
     if(G !== game) return;                               // partie quittée pendant la traduction
+    persistTranslations(filled);
+    const tq = buildAlt(filled);
     tq.theme = src.theme;
     if(mode === 'both'){
       // le quiz de référence garde sa langue ; les réponses écrites acceptent les deux langues
-      const merged = JSON.parse(JSON.stringify(src));
+      const merged = JSON.parse(JSON.stringify(filled));
       merged.questions.forEach((q, i) => { if(q.type === 'libre') q.accepted = [...new Set([...(q.accepted || []), ...(tq.questions[i].accepted || [])].filter(x => x && x.trim()))]; });
-      G.quizSrc = src; G.quiz = merged; G.alt = tq; G.altLang = other; G.lang = srcLang;
+      G.quizSrc = filled; G.quiz = merged; G.alt = tq; G.altLang = other; G.lang = srcLang;
       toast('Mode bilingue prêt ✅ chaque joueur choisit sa langue');
     } else {
-      G.quizSrc = src; G.quiz = tq; G.alt = null; G.lang = other;
+      G.quizSrc = filled; G.quiz = tq; G.alt = null; G.lang = other;
       toast(other === 'en' ? 'Quiz traduit en anglais ✅' : 'Quiz traduit en français ✅');
     }
     G.mode = mode;
@@ -1722,7 +2021,45 @@ function hostReady(){
     <button class="btn ghost sm" data-h="primary">${L('Ouvrir les réponses maintenant', 'Open answers now')} ⏭</button></div>`;
 }
 
+function photoGridHTML(q, reveal){
+  const ch = choicesOf(q), a = altOf(), ac = a ? choicesOf(a) : [], n = ch.length;
+  const cols = n <= 4 ? n : 3, rows = Math.ceil(n / cols);
+  const total = reveal ? Math.max(1, reveal.counts.reduce((x, y) => x + y, 0)) : 1;
+  return `<div class="pgrid" style="grid-template-columns:repeat(${cols},minmax(0,1fr));--rows:${rows}">${ch.map((c, i) => {
+    const win = reveal && reveal.winners.includes(i), dim = reveal && reveal.type !== 'sondage' && !win;
+    return `<div class="pcard ${win ? 'win' : ''} ${dim ? 'dim' : ''}" style="--c:${COLORS[i]};animation-delay:${i*90}ms">
+      <div class="pimg">${(q.imgs || [])[i] ? headHTML(q.imgs[i], i) : `<div class="noimg">${SHAPES[i]}</div>`}</div>
+      <div class="plab"><span class="shape">${SHAPES[i]}</span><span class="grow">${esc(c)}${altTxt(c, ac[i]) ? `<small class="t-alt">${esc(ac[i])}</small>` : ''}</span>
+        ${reveal ? `<b class="pcnt">${win && reveal.type !== 'sondage' ? '✓ ' : ''}${reveal.counts[i]}</b>` : ''}</div>
+      ${reveal ? `<div class="pbar" data-w="${(reveal.counts[i] / total * 100).toFixed(1)}"></div>` : ''}</div>`; }).join('')}</div>`;
+}
+function matchHTML(q){
+  const ord = rightOrder(q);
+  const item = (t, img, k, side, col, i) => `<div class="mitem" data-side="${side}" data-k="${k}" style="--c:${col};animation-delay:${i*80}ms">${img ? headHTML(img, i, 'mini') : ''}<span>${esc(t || '')}</span></div>`;
+  return `<div class="match" id="matchBox">
+    <div class="mcol">${q.pairs.map((p, i) => item(p.l, p.li, i, 'l', COLORS[i], i)).join('')}</div>
+    <div class="mmid">🔗</div>
+    <div class="mcol">${ord.map((k, j) => item(q.pairs[k].r, q.pairs[k].ri, k, 'r', 'rgba(255,255,255,.14)', j)).join('')}</div>
+    <svg class="mlines" id="mlines"></svg></div>`;
+}
+function drawMatchLines(){
+  const box = $('#matchBox'), svg = $('#mlines'), R = G && G.reveal;
+  if(!box || !svg || !R || R.type !== 'relier') return;
+  const br = box.getBoundingClientRect(), q = curQ();
+  box.querySelector('.mmid').style.opacity = 0;
+  svg.innerHTML = q.pairs.map((p, i) => {
+    const a = box.querySelector(`[data-side="l"][data-k="${i}"]`), b = box.querySelector(`[data-side="r"][data-k="${i}"]`); if(!a || !b) return '';
+    b.style.setProperty('--c', COLORS[i]);
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    const x1 = ra.right - br.left, y1 = ra.top + ra.height / 2 - br.top, x2 = rb.left - br.left, y2 = rb.top + rb.height / 2 - br.top, len = Math.hypot(x2 - x1, y2 - y1);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COLORS[i]}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len}" style="animation:drawLine .8s ${i * .3}s forwards"/>
+      <g transform="translate(${x1 + (x2 - x1) * .28},${y1 + (y2 - y1) * .28})" style="opacity:0;animation:fadeIn .3s ${i * .3 + .7}s forwards"><rect x="-34" y="-17" width="68" height="34" rx="17" fill="#0F0D2E" stroke="${COLORS[i]}" stroke-width="3"/><text text-anchor="middle" y="6" fill="#fff" font-size="17" font-weight="700" font-family="Space Grotesk, sans-serif">${R.pairOk[i]}/${R.total}</text></g>`;
+  }).join('');
+}
+addEventListener('resize', () => { if(location.hash.startsWith('#host')) drawMatchLines(); else paintMatch(); });
 function tilesHTML(q, reveal){
+  if(q.type === 'relier') return matchHTML(q);
+  if(q.type === 'photos') return photoGridHTML(q, reveal);
   const ch = choicesOf(q), a = altOf(), ac = a ? choicesOf(a) : [];
   const total = reveal ? Math.max(1, reveal.counts.reduce((a,b) => a+b, 0)) : 1;
   return `<div class="tiles">${ch.map((c,i) => {
@@ -1739,8 +2076,8 @@ function hostQuestion(){
   return `<div class="stage">
     <div class="q-top"><span class="pill">${T.icon} ${tl(T)}</span><span class="pill">${qLabel()}</span>
       <button class="btn ghost sm" data-h="primary">${L('Révéler', 'Reveal')} ⏭</button></div>
-    <div class="q-text">${esc(q.text)}</div>${altLine(q.text, altOf() && altOf().text)}
-    <div class="q-mid">${timerSVG(130)}
+    <div class="q-text" ${['photos','relier'].includes(q.type) ? 'style="font-size:clamp(24px,3.4vw,42px);padding:0 20px"' : ''}>${esc(q.text)}</div>${altLine(q.text, altOf() && altOf().text)}
+    <div class="q-mid" ${['photos','relier'].includes(q.type) ? 'style="flex:0;min-height:0;gap:24px"' : ''}>${timerSVG(['photos','relier'].includes(q.type) ? 84 : 130)}
       <div class="counter"><div class="n"><span id="ansCount">${Object.keys(G.answers).length}</span><span class="mute" style="font-size:28px">/<span id="ansTotal">${Object.keys(G.players).length}</span></span></div><div class="mute">${L('réponses', 'answers')}</div></div></div>
     ${q.type === 'estimation' ? `<p class="center mute" style="flex:0;font-size:22px">🔢 ${L2('Tapez votre estimation sur votre téléphone', 'Type your estimate on your phone')}${q.unit ? ' (' + L('en ', 'in ') + esc(q.unit) + ')' : ''}</p>` : q.type === 'libre' ? `<p class="center mute" style="flex:0;font-size:22px">✍️ ${L2('Écrivez votre réponse sur votre téléphone', 'Write your answer on your phone')}</p>` : tilesHTML(q, null)}
   </div>`;
@@ -1750,9 +2087,10 @@ function hostReveal(){
   const q = curQ(), R = G.reveal, T = TYPES[q.type];
   const name = pid => G.players[pid] ? `${G.players[pid].emoji} ${esc(G.players[pid].name)}` : '?';
   let msg = '';
-  if(q.type === 'majorite') msg = R.winners.length ? L('🐑 La majorité a parlé !', '🐑 The majority has spoken!') : L('Personne n\'a répondu', 'Nobody answered');
-  if(q.type === 'minorite') msg = R.winners.length ? L('🦄 Les rebelles marquent !', '🦄 The rebels score!') : L('Pas de minorité cette fois, 0 point', 'No minority this time, 0 points');
-  if(q.type === 'sondage') msg = L('📊 Résultats du sondage', '📊 Poll results');
+  if(R.type === 'majorite') msg = R.winners.length ? L('🐑 La majorité a parlé !', '🐑 The majority has spoken!') : L('Personne n\'a répondu', 'Nobody answered');
+  if(R.type === 'minorite') msg = R.winners.length ? L('🦄 Les rebelles marquent !', '🦄 The rebels score!') : L('Pas de minorité cette fois, 0 point', 'No minority this time, 0 points');
+  if(R.type === 'sondage') msg = L('📊 Résultats du sondage', '📊 Poll results');
+  if(R.type === 'relier'){ const all = Object.values(R.gains).filter(g => g.ok).length; msg = `🔗 ${L2('Les bons duos', 'The right pairs')} · ${all} ${L('sans faute', 'perfect')}`; }
   const fastest = Object.entries(R.gains).filter(([,g]) => g.ok).sort((a,b) => a[1].ms - b[1].ms)[0];
   let body;
   if(q.type === 'estimation'){
@@ -1889,7 +2227,8 @@ function hostPodium(){
 
 function afterHostRender(){
   requestAnimationFrame(() => setTimeout(() => {
-    document.querySelectorAll('.tile .bar,.tb-fill').forEach(b => b.style.width = b.dataset.w + '%');
+    document.querySelectorAll('.tile .bar,.tb-fill,.pcard .pbar').forEach(b => b.style.width = b.dataset.w + '%');
+    drawMatchLines();
     document.querySelectorAll('.lb-row').forEach(r => r.style.top = (+r.dataset.rank - 1) * 72 + 'px');
     document.querySelectorAll('.lb-row .sc').forEach(s => countUp(s, +s.dataset.from, +s.dataset.to, 1100));
     document.querySelectorAll('.block').forEach((b,i) => setTimeout(() => b.style.height = b.dataset.h2 + 'px', [500,1100,0][i] ?? 0));
@@ -1920,6 +2259,20 @@ function updateTimers(){
    ========================================================= */
 let S = null;            // dernier état reçu
 let lastStateAt = 0;
+let MLINK = null;   // liens en cours sur le téléphone (question "Relier")
+function paintMatch(){
+  const box = document.getElementById('pm'); if(!box || !MLINK) return;
+  const links = MLINK.links;
+  box.querySelectorAll('[data-ml]').forEach(b => { const i = +b.dataset.ml; b.classList.toggle('sel', MLINK.sel === i); b.classList.toggle('linked', links[i] >= 0); b.style.setProperty('--lc', COLORS[i]); });
+  box.querySelectorAll('[data-mr]').forEach(b => { const j = +b.dataset.mr, i = links.indexOf(j); b.classList.toggle('linked', i >= 0); if(i >= 0) b.style.setProperty('--lc', COLORS[i]); });
+  const br = box.getBoundingClientRect();
+  $('#pmLines').innerHTML = links.map((j, i) => {
+    if(j < 0) return '';
+    const a = box.querySelector(`[data-ml="${i}"]`).getBoundingClientRect(), b = box.querySelector(`[data-mr="${j}"]`).getBoundingClientRect();
+    return `<line x1="${a.right - br.left - 4}" y1="${a.top + a.height / 2 - br.top}" x2="${b.left - br.left + 4}" y2="${b.top + b.height / 2 - br.top}" stroke="${COLORS[i]}" stroke-width="5" stroke-linecap="round"/><circle cx="${a.right - br.left - 4}" cy="${a.top + a.height / 2 - br.top}" r="6" fill="${COLORS[i]}"/><circle cx="${b.left - br.left + 4}" cy="${b.top + b.height / 2 - br.top}" r="6" fill="${COLORS[i]}"/>`;
+  }).join('');
+  const go = document.getElementById('pmGo'); if(go) go.disabled = links.some(x => x < 0);
+}
 document.addEventListener('visibilitychange', () => {
   if(document.hidden || !location.hash.startsWith('#join=') || !transport) return;
   transport.send({kind:'hello'});                      // retour de veille : on redemande l'état tout de suite
@@ -1938,6 +2291,7 @@ function startPlayer(code){
   if(transport) transport.close();
   transport = createTransport(code, 'player');
   transport.on(m => {
+    if(m && m.from === 'host' && m.kind === 'img' && typeof m.data === 'string' && m.data.startsWith('data:image/')){ IMG[m.id] = m.data; delete imgPending[m.id]; paintImg(m.id); return; }
     if(m && m.from === '_net'){ transport.send({kind:'hello'}); if(ME.joined) transport.send({kind:'join', ...ME}); return; }
     if(!m || m.from !== 'host' || m.kind !== 'state' || m.room !== code) return;
     if(m.v && m.v > APP_VERSION && sess.get('quiz-reloaded', '') !== m.v){ // version du téléphone en cache plus ancienne que celle de l'animateur
@@ -1946,6 +2300,7 @@ function startPlayer(code){
     clockOffset = m.hostNow - Date.now();
     const prevPhase = S && S.phase + S.qi;
     S = m; LANG = playerLang(); renderOverlay();
+    if(S.imgAll && S.imgAll.length) requestImgs(S.imgAll);       // précharge toutes les photos du quiz
     if(playerKey && !playerKey.startsWith('join')) playerFx();   // ré-applique l'ambiance de l'animateur à chaque mise à jour
     if(ME.joined && !S.players.find(p => p.id === ME.id) && S.phase === 'lobby' && Date.now() - (ME.joinedAt || 0) > 2500){ ME.joined = false; saveMe(); } // retiré par l'animateur
     if((S.phase === 'lobby' || S.phase === 'ready') && myAnswer && myAnswer.qi >= S.qi){ myAnswer = null; sess.set('quiz-ans-' + code, null); }
@@ -1997,6 +2352,15 @@ function renderPlayer(){
       const t = myAnswer && myAnswer.qi === S.qi ? myAnswer.ms : null;
       body = `<div class="mini-timer"><div></div></div><div class="p-feedback" style="background:rgba(99,102,241,.2)"><div class="emo">🚀</div><div class="big">${L('Réponse envoyée', 'Answer sent')}</div>
         ${t != null ? `<p class="mute">⚡ ${L('en', 'in')} ${L((t/1000).toFixed(1).replace('.',','), (t/1000).toFixed(1))} s</p>` : ''}<p class="mute">${L('On attend les autres...', 'Waiting for the others...')}</p></div>`;
+    } else if(S.q.type === 'relier'){
+      const n = S.q.lefts.length;
+      if(!MLINK || MLINK.qi !== S.qi || MLINK.room !== S.room) MLINK = {qi:S.qi, room:S.room, links:Array(n).fill(-1), sel:0};
+      const it = (x, attr) => `<button class="pm-it" ${attr}>${x.img ? `<img class="thumb" data-img="${x.img}" src="${imgSrc(x.img)}" alt="">` : ''}<span>${esc(x.t)}</span></button>`;
+      body = `<div class="mini-timer"><div></div></div><p style="font-weight:700;font-size:18px;text-align:center">${esc(QQ().text)}</p>
+        <div class="pmatch" id="pm"><div class="pm-col">${S.q.lefts.map((x, i) => it(x, `data-ml="${i}"`)).join('')}</div><div></div>
+          <div class="pm-col">${S.q.rights.map((x, j) => it(x, `data-mr="${j}"`)).join('')}</div><svg id="pmLines"></svg></div>
+        <p class="p-note">${L('Touche à gauche, puis son duo à droite. Touche un trait pour le défaire.', 'Tap on the left, then its match on the right. Tap a link to undo it.')}</p>
+        <button class="btn big warm" id="pmGo" disabled style="width:100%">${L('Valider', 'Submit')}</button>`;
     } else if(S.q.type === 'libre'){
       body = `<div class="mini-timer"><div></div></div><p style="font-weight:700;font-size:20px;text-align:center">${esc(QQ().text)}</p>
         <form class="p-feedback" id="txtForm" style="background:rgba(255,255,255,.05);flex:0;padding:20px"><input id="txt" type="text" maxlength="60" enterkeyhint="send" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="${L('Ta réponse', 'Your answer')}" style="font-size:26px;text-align:center;font-weight:700">
@@ -2007,7 +2371,9 @@ function renderPlayer(){
         ${QQ().unit ? `<p class="mute">${L('en', 'in')} ${esc(QQ().unit)}</p>` : ''}<button class="btn big warm" id="estGo" style="width:100%">${L('Valider', 'Submit')}</button></div>`;
     } else {
       body = `<div class="mini-timer"><div></div></div><p style="font-weight:700;font-size:18px;text-align:center">${esc(QQ().text)}</p>
-        <div class="p-tiles">${QQ().choices.map((c,i) => `<button class="p-tile" data-v="${i}" style="background:${COLORS[i]};animation-delay:${i*50}ms"><span class="shape">${SHAPES[i]}</span><span>${esc(c)}</span></button>`).join('')}</div>`;
+        <div class="p-tiles">${QQ().choices.map((c,i) => S.q.type === 'photos'
+          ? `<button class="p-tile photo" data-v="${i}" style="background:${COLORS[i]};animation-delay:${i*50}ms">${(S.q.imgs || [])[i] ? headHTML(S.q.imgs[i], i, 'small') : ''}<span class="plab2"><span class="shape" style="font-size:18px">${SHAPES[i]}</span> ${esc(c)}</span></button>`
+          : `<button class="p-tile" data-v="${i}" style="background:${COLORS[i]};animation-delay:${i*50}ms"><span class="shape">${SHAPES[i]}</span><span>${esc(c)}</span></button>`).join('')}</div>`;
     }
   }
   if(P === 'reveal') body = playerReveal(meP) + reactFab(meP);
@@ -2030,12 +2396,22 @@ function renderPlayer(){
   app.onclick = e => {
     if(e.target.closest('#langSw')){ ME.lang = ME.lang === 'en' ? 'fr' : 'en'; sess.set('quiz-me-' + S.room, ME); LANG = playerLang(); ovlShownId = null; playerKey = ''; renderPlayer(); renderOverlay(); return; }
     const rb = e.target.closest('#reactBtn, .react-trigger'); if(rb) return sendReact(rb);
+    const ml = e.target.closest('[data-ml]'); if(ml && MLINK){ MLINK.sel = +ml.dataset.ml; paintMatch(); return; }
+    const mr = e.target.closest('[data-mr]'); if(mr && MLINK){
+      const j = +mr.dataset.mr, owner = MLINK.links.indexOf(j);
+      if(MLINK.sel < 0){ if(owner >= 0){ MLINK.links[owner] = -1; MLINK.sel = owner; } paintMatch(); return; }
+      if(owner >= 0) MLINK.links[owner] = -1;
+      MLINK.links[MLINK.sel] = j; MLINK.sel = MLINK.links.indexOf(-1);
+      navigator.vibrate && navigator.vibrate(12); paintMatch(); return;
+    }
+    if(e.target.closest('#pmGo') && MLINK){ if(MLINK.links.some(x => x < 0)) return toast(L('Relie tout le monde', 'Link everyone')); return sendAnswer(MLINK.links.slice()); }
     const av = e.target.closest('#pAv'); if(av){ const r = av.getBoundingClientRect(); emojiBurst(r.left + r.width / 2, r.top + r.height / 2, 8);
       av.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-40px) scale(1.2) rotate(15deg)'},{transform:'translateY(0) scale(1)'}], {duration:500, easing:'cubic-bezier(.3,1.6,.5,1)'}); navigator.vibrate && navigator.vibrate(10); return; }
     const b = e.target.closest('.p-tile'); if(b) sendAnswer(+b.dataset.v);
     if(e.target.id === 'estGo') sendEst();
   };
   setNet(NET);
+  if($('#pm')) requestAnimationFrame(paintMatch);
   const tf = $('#txtForm'); if(tf) tf.onsubmit = e => { e.preventDefault(); const v = $('#txt').value.trim(); if(!v) return toast(L('Écris une réponse', 'Type an answer')); $('#txt').blur(); sendAnswer(v); };
   const est = $('#est'); if(est) est.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); sendEst(); } });
   updateTimers();
@@ -2083,10 +2459,11 @@ function revealVerdict(me){
   if(g){
     if(t === 'sondage'){ bg = 'linear-gradient(135deg,#6366F1,#4338CA)'; emo = '📊'; title = L('Vote enregistré', 'Vote counted'); }
     else if(g.ok){ bg = 'linear-gradient(135deg,#22C55E,#15803D)';
-      [emo, title] = {libre:['✍️',L('Bonne réponse !','Correct!')], qcm:['🎉',L('Bonne réponse !','Correct!')], vf:['🎉',L('Bien vu !','Spot on!')], majorite:['🐑',L('Tu as suivi la foule !','You followed the crowd!')], minorite:['🦄',L('Esprit rebelle !','Rebel spirit!')], estimation:['🎯',L('Le plus proche !','Closest!')]}[t]; }
+      [emo, title] = {relier:['🔗',L('Tout juste !','All correct!')], libre:['✍️',L('Bonne réponse !','Correct!')], qcm:['🎉',L('Bonne réponse !','Correct!')], vf:['🎉',L('Bien vu !','Spot on!')], majorite:['🐑',L('Tu as suivi la foule !','You followed the crowd!')], minorite:['🦄',L('Esprit rebelle !','Rebel spirit!')], estimation:['🎯',L('Le plus proche !','Closest!')]}[t]; }
     else { bg = 'linear-gradient(135deg,#EF4444,#991B1B)';
-      [emo, title] = {libre:['😬',L('Raté...','Wrong...')], qcm:['😬',L('Raté...','Wrong...')], vf:['😬',L('Raté...','Wrong...')], majorite:['🙃',L('À contre-courant','Against the tide')], minorite:['🐑',L('Trop mainstream','Too mainstream')], estimation:['📏',L('Pas loin...','Not far...')]}[t];
-      if(t === 'estimation' && g.pts > 0) bg = 'linear-gradient(135deg,#F5A524,#B45309)'; }
+      [emo, title] = {relier:['😬',L('Raté...','Wrong...')], libre:['😬',L('Raté...','Wrong...')], qcm:['😬',L('Raté...','Wrong...')], vf:['😬',L('Raté...','Wrong...')], majorite:['🙃',L('À contre-courant','Against the tide')], minorite:['🐑',L('Trop mainstream','Too mainstream')], estimation:['📏',L('Pas loin...','Not far...')]}[t];
+      if(t === 'estimation' && g.pts > 0) bg = 'linear-gradient(135deg,#F5A524,#B45309)';
+      if(t === 'relier' && g.good > 0){ bg = 'linear-gradient(135deg,#F5A524,#B45309)'; emo = '🔗'; title = `${g.good}/${g.n} ${L('bons duos', 'right pairs')}`; } }
   }
   return {bg, emo, title, g, R, t};
 }
@@ -2097,7 +2474,13 @@ function playerReveal(me){
   const banner = `<div class="p-banner" style="background:${bg}"><span class="emo">${emo}</span>
     <div><div class="t">${title}</div><div style="opacity:.9;font-size:14px">${ord(me.rank)} ${L('sur', 'of')} ${S.players.length}${me.streak >= 2 ? ` · 🔥 ${L('série de', 'streak of')} ${me.streak}` : ''}</div></div>${pts}</div>`;
   let detail = '';
-  if(t === 'libre'){
+  if(t === 'relier'){
+    const lefts = S.q.lefts || [], rights = S.q.rights || [], ord = R.ord;
+    detail = `<div class="p-res">${lefts.map((x, i) => {
+      const j = g ? g.value[i] : -1, ok = j >= 0 && ord[j] === i, right = rights[ord.indexOf(i)] || {t:'?'};
+      return `<div class="r" style="background:${ok ? 'rgba(34,197,94,.35)' : 'rgba(239,68,68,.28)'};animation-delay:${i*60}ms"><span>${ok ? '✓' : '✗'}</span>
+        <span style="flex:1">${esc(x.t)} ⟷ ${ok ? esc(right.t) : `<s style="opacity:.7">${j >= 0 ? esc(rights[j].t) : '?'}</s> <b>${esc(right.t)}</b>`}</span></div>`; }).join('')}</div>`;
+  } else if(t === 'libre'){
     detail = `<div class="card" style="text-align:center;padding:16px"><div class="mute">${L('Bonne réponse', 'Right answer')}</div>
         <div style="font-size:34px;font-weight:700;line-height:1.15">${esc((useAlt() && QQ().acc0) || R.accepted[0] || '')}</div>
         ${(() => { const main = (useAlt() && QQ().acc0) || R.accepted[0]; const others = R.accepted.filter(x => x !== main); return others.length ? `<div class="mute" style="font-size:13px">${L('Aussi accepté', 'Also accepted')} : ${others.map(esc).join(', ')}</div>` : ''; })()}
@@ -2114,7 +2497,7 @@ function playerReveal(me){
     detail = `<div class="p-res">${QQ().choices.map((c,i) => {
         const win = R.winners.includes(i), dim = t !== 'sondage' && !win, mine = g && g.value === i;
         return `<div class="r ${win ? 'win' : ''} ${dim ? 'dim' : ''}" style="background:${COLORS[i]};animation-delay:${i*60}ms"><div class="bar" data-w="${(R.counts[i] / tot * 100).toFixed(1)}"></div>
-          <span>${SHAPES[i]}</span><span style="flex:1">${esc(c)}${mine ? ` <b>👈 ${L('toi', 'you')}</b>` : ''}</span><span>${win && t !== 'sondage' ? '✓ ' : ''}${R.counts[i]}</span></div>`; }).join('')}</div>
+          ${S.q.type === 'photos' && (S.q.imgs || [])[i] ? `<img class="thumb" data-img="${S.q.imgs[i]}" src="${imgSrc(S.q.imgs[i])}" alt="">` : `<span>${SHAPES[i]}</span>`}<span style="flex:1">${esc(c)}${mine ? ` <b>👈 ${L('toi', 'you')}</b>` : ''}</span><span>${win && t !== 'sondage' ? '✓ ' : ''}${R.counts[i]}</span></div>`; }).join('')}</div>
       ${note ? `<p class="p-note">${note}</p>` : ''}`;
   }
   return banner + `<div class="p-q">${esc(QQ().text)}</div>` + detail;
