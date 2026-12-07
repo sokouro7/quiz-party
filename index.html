@@ -325,6 +325,13 @@ a.logo{color:inherit;text-decoration:none}
 #pmLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .pair-edit{flex-wrap:wrap}
 .pair-edit input{min-width:120px}
+.recap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.recap .card{max-height:calc(100vh - 240px);overflow:auto}
+.rc-person{padding:10px 0;border-bottom:1px solid var(--line)}
+.rc-name{font-weight:700;margin-bottom:6px}
+.rc-items{display:flex;flex-wrap:wrap;gap:6px}
+.rc-total{padding:8px 0;border-bottom:1px solid var(--line)}
+@media (max-width:800px){.recap{grid-template-columns:1fr}}
 .kbd{font-size:12px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
 @media (max-width:700px){
   body{background-attachment:scroll}
@@ -361,7 +368,7 @@ a.logo{color:inherit;text-decoration:none}
      V2 = Supabase Realtime (même API send/on, voir commentaire)
    ========================================================= */
 
-const APP_VERSION = '2026-12-07b'; // à changer à chaque mise en ligne : les téléphones en retard se rechargent seuls
+const APP_VERSION = '2026-12-07d'; // à changer à chaque mise en ligne : les téléphones en retard se rechargent seuls
 const $ = (s, el = document) => el.querySelector(s);
 let LANG = 'fr';                                   // langue de l'interface affichée (partie en cours)
 const L = (fr, en) => LANG === 'en' ? en : fr;
@@ -873,6 +880,7 @@ function normalizeQuiz(d){
   d.id = d.id || uid(); d.title = d.title || 'Quiz sans titre';
   d.theme = d.theme || 'noel';
   d.messages = Array.isArray(d.messages) ? d.messages : [];
+  d.endScreen = d.endScreen || 'podium';
   d.defaults = {time:20, points:1000, speed:true, read:3, board:true, ...(d.defaults || {})};
   d.teams = d.teams || {enabled:false, list: TEAM_PRESETS.slice(0,2).map(t => ({id:uid(), ...t}))};
   d.questions = (d.questions || []).map(q => ({...newQuestion(q.type || 'qcm', d.defaults), ...q, id: q.id || uid(), choices: q.choices || [], correct: q.correct || []}));
@@ -1032,7 +1040,8 @@ function renderEditor(saved){
         <input data-f="trTitle" value="${esc(QUIZ.trTitle || '')}" placeholder="${langFlag(otherLang(QUIZ))} ${esc(QUIZ.title)}" class="grow" title="Titre ${langName(otherLang(QUIZ))}"></div>
       <div class="row" style="margin-top:14px">
         <label class="toggle"><input type="checkbox" data-f="teams" ${t.enabled ? 'checked' : ''}> Jouer en équipes</label>
-        <select data-f="theme" style="width:auto;margin-left:auto" title="Ambiance">${Object.entries(THEMES).map(([k,v]) => `<option value="${k}" ${QUIZ.theme === k ? 'selected':''}>${v.label}</option>`).join('')}</select>
+        <select data-f="endScreen" style="width:auto;margin-left:auto" title="Écran de fin">${[['podium','🏆 Fin : podium'],['recap','📋 Fin : récap des réponses'],['both','🏆 + 📋 Fin : podium puis récap']].map(([k, l]) => `<option value="${k}" ${(QUIZ.endScreen || 'podium') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <select data-f="theme" style="width:auto" title="Ambiance">${Object.entries(THEMES).map(([k,v]) => `<option value="${k}" ${QUIZ.theme === k ? 'selected':''}>${v.label}</option>`).join('')}</select>
         ${t.enabled ? `<select data-f="teamCount" style="width:auto">${[2,3,4].map(n => `<option ${t.list.length === n ? 'selected':''} value="${n}">${n} équipes</option>`).join('')}</select>` : ''}
       </div>
       ${t.enabled ? `<div class="grid2">${t.list.map((tm,i) => `<div><span class="lbl" style="color:${tm.color}">Équipe ${i+1}</span><input data-team="${i}" value="${esc(tm.name)}"></div>`).join('')}</div>
@@ -1072,7 +1081,7 @@ function renderEditor(saved){
       <button class="btn big warm" data-a="launch">🚀 Lancer la partie</button>
     </div>
   </div>
-  <input type="file" id="fileIn" accept=".json" hidden>
+  <input type="file" id="fileIn" accept=".json,.txt,application/json,text/plain" hidden>
   <input type="file" id="imgIn" accept="image/*" hidden>`;
 
   app.onclick = e => {
@@ -1122,6 +1131,7 @@ function renderEditor(saved){
     }
     if(el.dataset.g) return;
     if(f === 'theme' && e.type === 'change'){ QUIZ.theme = el.value; saveQuiz(); return renderEditor(saved); }
+    if(f === 'endScreen' && e.type === 'change'){ QUIZ.endScreen = el.value; return saveQuiz(); }
     if(el.dataset.team != null){ QUIZ.teams.list[+el.dataset.team].name = el.value; return saveQuiz(); }
     if(f === 'title'){ QUIZ.title = el.value; return saveQuiz(); }
     if(f === 'trTitle'){ QUIZ.trTitle = el.value; return saveQuiz(); }
@@ -1175,10 +1185,14 @@ function renderEditor(saved){
     }catch(err){ toast(err.message === 'format' ? 'Format non lu par ce navigateur : utilise une photo JPG ou PNG' : 'Impossible d\'enregistrer la photo'); }
   };
   $('#fileIn').onchange = async e => {
-    try{ const data = JSON.parse(await e.target.files[0].text()); if(!Array.isArray(data.questions)) throw 0;
+    const f = e.target.files[0]; if(!f) return;
+    const raw = await f.text();
+    let isJSON = false; try{ JSON.parse(raw); isJSON = true; }catch(_){}
+    if(!isJSON){ e.target.value = ''; return openImport(saved, raw); }   // fichier texte (.txt) : on passe par l'import texte avec aperçu
+    try{ const data = JSON.parse(raw); if(!Array.isArray(data.questions)) throw 0;
       await importImages(data.images); delete data.images;
       const nq = normalizeQuiz({...data, id: uid(), updatedAt: Date.now()}); // importé comme nouveau quiz
-      QUIZ = nq; saveQuiz(); renderEditor(saved); toast('Quiz importé dans "Mes quiz" ✅');
+      QUIZ = nq; saveQuiz(); e.target.value = ''; renderEditor(saved); toast('Quiz importé dans "Mes quiz" ✅');
     }catch{ toast('Fichier JSON invalide'); }
   };
 }
@@ -1557,12 +1571,13 @@ function trBox(q, i){
       ${trStatus(q) === 'stale' ? `<span class="mute" style="font-size:13px">Le texte d'origine a changé depuis la traduction.</span>` : ''}</div></div></details>`;
 }
 
-function openImport(saved){
+function openImport(saved, prefill = ''){
   const bg = document.createElement('div'); bg.className = 'modal-bg';
   bg.innerHTML = `<div class="modal">
     <div class="row"><h2 class="grow">📝 Importer des questions</h2><button class="icon-btn" id="imClose">✕</button></div>
     <p class="mute">Colle tes questions au format ci-dessous (ou un JSON exporté). Astuce : dicte tes questions à Claude avec le prompt, puis colle sa réponse ici.</p>
-    <div class="row"><button class="btn ghost sm" id="imPrompt">📋 Copier le prompt pour Claude</button><button class="btn ghost sm" id="imEx">Voir un exemple</button></div>
+    <div class="row"><button class="btn ghost sm" id="imFile">📄 Ouvrir un fichier .txt</button><button class="btn ghost sm" id="imPrompt">📋 Copier le prompt pour Claude</button><button class="btn ghost sm" id="imEx">Voir un exemple</button></div>
+    <input type="file" id="imFileIn" accept=".txt,.json,text/plain,application/json" hidden>
     <div class="fmt" id="imFmt" hidden></div>
     <textarea id="imTxt" placeholder="QCM: Ta question ?&#10;- Mauvaise réponse&#10;* Bonne réponse"></textarea>
     <div class="prev" id="imPrev"></div>
@@ -1591,6 +1606,9 @@ function openImport(saved){
     saveQuiz(); close(); renderEditor(saved); toast(`${parsed.questions.length} question(s) importée(s) ✅`); };
   $('#imAdd', bg).onclick = () => apply(false);
   $('#imReplace', bg).onclick = () => apply(true);
+  $('#imFile', bg).onclick = () => { $('#imFileIn', bg).value = ''; $('#imFileIn', bg).click(); };
+  $('#imFileIn', bg).onchange = async e => { const f = e.target.files[0]; if(!f) return; ta.value = await f.text(); refresh(); };
+  if(prefill){ ta.value = prefill; refresh(); }
   ta.focus();
 }
 
@@ -1629,7 +1647,8 @@ function launchGame(){
   G = {
     room: Array.from({length:4}, () => ABC[Math.floor(Math.random()*ABC.length)]).join(''),
     quiz: JSON.parse(JSON.stringify(QUIZ)),
-    phase:'lobby', qi:-1, players:{}, answers:{}, reveal:null, deadline:0, qStart:0, readyEnd:0, lang: QUIZ.lang || 'fr'
+    phase:'lobby', qi:-1, players:{}, answers:{}, reveal:null, deadline:0, qStart:0, readyEnd:0, lang: QUIZ.lang || 'fr',
+    log:{}, endView: QUIZ.endScreen === 'recap' ? 'recap' : 'podium'
   };
   connectHost(); changed();
 }
@@ -1719,7 +1738,8 @@ function publicState(){
   return {
     from:'host', kind:'state', room:G.room, title:G.quiz.title, phase:G.phase, qi:G.qi,
     v: APP_VERSION, imgAll: quizImgIds(G.quiz), lang: G.lang || 'fr', mode: G.mode || G.lang || 'fr',
-    alt: G.alt ? {lang: G.altLang, title: G.alt.title, q: (q && G.phase !== 'lobby') ? (a => ({text:a.text, choices:choicesOf(a), unit:a.unit || '', body:a.body || '', acc0:(a.accepted || [])[0] || ''}))(G.alt.questions[G.qi]) : null} : null, total:G.quiz.questions.length, qnum: G.qi >= 0 ? qNum(G.quiz, G.qi) : 0, qtotal: qTotal(G.quiz), panelEnd: G.panelEnd || 0, overlay: G.overlay || null, theme:G.quiz.theme || 'noel', hostNow:Date.now(), deadline:G.deadline, readyEnd:G.readyEnd,
+    alt: G.alt ? {lang: G.altLang, title: G.alt.title, q: (q && G.phase !== 'lobby') ? (a => ({text:a.text, choices:choicesOf(a), unit:a.unit || '', body:a.body || '', acc0:(a.accepted || [])[0] || ''}))(G.alt.questions[G.qi]) : null} : null, total:G.quiz.questions.length, qnum: G.qi >= 0 ? qNum(G.quiz, G.qi) : 0, qtotal: qTotal(G.quiz), panelEnd: G.panelEnd || 0, overlay: G.overlay || null, endView: G.endView || 'podium',
+    recap: G.phase === 'podium' && G.endView === 'recap' ? Object.fromEntries(recapData().people.map(p => [p.id, p.items.filter(x => !x.neutral).map(x => [x.q, x.a])])) : null, theme:G.quiz.theme || 'noel', hostNow:Date.now(), deadline:G.deadline, readyEnd:G.readyEnd,
     teams: G.quiz.teams.enabled ? G.quiz.teams.list : null,
     q: q && G.phase !== 'lobby' ? {type:q.type, scoring:q.scoring || '', imgs:q.imgs || [],
       lefts: q.type === 'relier' ? q.pairs.map(p => ({t:p.l, img:p.li})) : null,
@@ -1742,7 +1762,7 @@ function changed(force = true){
 /* ---------- Déroulé ---------- */
 function startGame(){
   Object.values(G.players).forEach(p => Object.assign(p, {score:0, streak:0, lastGain:0, lastOk:null, prevRank:null}));
-  G.qi = -1; nextQuestion();
+  G.qi = -1; G.log = {}; G.endView = G.quiz.endScreen === 'recap' ? 'recap' : 'podium'; nextQuestion();
 }
 function nextQuestion(){
   G.qi++; G.answers = {}; G.reveal = null;
@@ -1844,6 +1864,8 @@ function doReveal(){
     else { p.streak = 0; gain = g ? g.pts : 0; p.lastOk = g ? false : 'none'; }
     p.lastGain = gain; p.score += gain;
   });
+  G.log = G.log || {};
+  G.log[G.qi] = Object.fromEntries(Object.entries(G.answers).map(([pid, a]) => [pid, a.value]));   // garde toutes les réponses pour le récap
   G.phase = 'reveal'; changed();
   beep(392,.2,'triangle'); setTimeout(() => beep(523,.3,'triangle'), 180);
 }
@@ -1928,7 +1950,10 @@ function hostClicks(e){
   if(a === 'copy'){ navigator.clipboard?.writeText(joinLink()).then(() => toast('Lien copié 📋'), () => toast(joinLink())); }
   if(a === 'kick'){ delete G.players[b.dataset.id]; changed(); }
   if(a === 'balance'){ const L = G.quiz.teams.list; Object.values(G.players).sort(() => Math.random() - .5).forEach((p,i) => p.team = L[i % L.length].id); changed(); }
-  if(a === 'replay'){ G.phase = 'lobby'; G.qi = -1; Object.values(G.players).forEach(p => Object.assign(p,{score:0,streak:0,lastGain:0,lastOk:null})); changed(); }
+  if(a === 'endview'){ G.endView = b.dataset.v; changed(); }
+  if(a === 'copyrecap'){ const t = recapText(); navigator.clipboard?.writeText(t).then(() => toast('Récap copié 📋 colle-le où tu veux'), () => toast('Copie impossible ici')); }
+  if(a === 'csvrecap') downloadCSV();
+  if(a === 'replay'){ G.phase = 'lobby'; G.qi = -1; G.log = {}; Object.values(G.players).forEach(p => Object.assign(p,{score:0,streak:0,lastGain:0,lastOk:null})); changed(); }
   if(a === 'editor'){ const o = document.getElementById('ovl'); if(o) o.remove(); renderStrip(false); store.del('quiz-host-game'); transport.close(); transport = null; G = null; stopTimers(); renderEditor(null); }
 }
 function patchHost(){
@@ -2208,11 +2233,63 @@ function hostPanel(){
   </div>`;
 }
 
+/* ---------- Récap des réponses (écran de fin) ---------- */
+const NEUTRAL = /^(pas |pas$|déjà|aucun|rien|non merci|nothing|none|no |not |already)/i;
+function answerLabel(q, v){
+  if(v === undefined || v === null) return null;
+  if(q.type === 'estimation') return fmt(v) + (q.unit ? ' ' + q.unit : '');
+  if(q.type === 'libre') return String(v);
+  if(q.type === 'relier'){ const ord = rightOrder(q); const good = v.filter((x, i) => ord[x] === i).length; return `${good}/${q.pairs.length} duos`; }
+  const c = choicesOf(q)[v]; return (c && c.trim()) || (q.type === 'photos' ? `Photo ${+v + 1}` : '?');
+}
+function recapData(){
+  const qs = G.quiz.questions.map((q, i) => ({q, i})).filter(x => !isPanel(x.q));
+  const players = Object.values(G.players).sort((a, b) => a.name.localeCompare(b.name));
+  const people = players.map(p => ({id: p.id, name: p.name, emoji: p.emoji,
+    items: qs.map(({q, i}) => { const v = (G.log[i] || {})[p.id], a = answerLabel(q, v); return {q: q.text, a, neutral: a === null || NEUTRAL.test(a)}; })}));
+  const totals = qs.filter(({q}) => choicesOf(q).length).map(({q, i}) => {
+    const counts = {}; Object.values(G.log[i] || {}).forEach(v => { const a = answerLabel(q, v); if(a && !NEUTRAL.test(a)) counts[a] = (counts[a] || 0) + 1; });
+    return {q: q.text, items: Object.entries(counts).sort((a, b) => b[1] - a[1])};
+  }).filter(t => t.items.length);
+  return {people, totals, questions: qs.map(x => x.q.text)};
+}
+function recapText(){
+  const d = recapData();
+  return `📋 ${G.quiz.title}\n\nPAR PERSONNE\n` + d.people.map(p => `- ${p.name} : ${p.items.filter(x => !x.neutral).map(x => x.a).join(', ') || '(rien)'}`).join('\n')
+    + `\n\nTOTAUX\n` + d.totals.map(t => `${t.q}\n` + t.items.map(([a, n]) => `  ${n} × ${a}`).join('\n')).join('\n');
+}
+function downloadCSV(){
+  const d = recapData(), cell = x => `"${String(x ?? '').replace(/"/g, '""')}"`;
+  const rows = [['Joueur', ...d.questions].map(cell).join(';'), ...d.people.map(p => [p.name, ...p.items.map(x => x.a ?? '')].map(cell).join(';'))];
+  const blob = new Blob(['﻿' + rows.join('\n')], {type:'text/csv;charset=utf-8'});
+  const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = (G.quiz.title || 'recap').replace(/[^\wÀ-ÿ-]+/g, '_') + '_recap.csv';
+  document.body.appendChild(l); l.click(); l.remove();
+}
+function endToggle(){
+  return `<div class="row" style="gap:6px">${[['podium','🏆 Podium'],['recap','📋 Récap']].map(([k, l]) => `<button class="btn sm ${G.endView === k ? 'warm' : 'ghost'}" data-h="endview" data-v="${k}">${l}</button>`).join('')}</div>`;
+}
+function hostRecap(){
+  const d = recapData();
+  return `<div class="stage" style="overflow:auto">
+    <div class="q-top"><h2>📋 ${L2('Récap des réponses', 'Answers recap')}</h2>
+      <div class="row">${endToggle()}<button class="btn sm ghost" data-h="copyrecap">📋 Copier</button><button class="btn sm ghost" data-h="csvrecap">⬇️ Excel (CSV)</button></div></div>
+    <div class="recap">
+      <div class="card"><h3 style="margin-bottom:10px">👤 ${L2('Par personne', 'Per person')}</h3>
+        ${d.people.map(p => `<div class="rc-person"><div class="rc-name">${p.emoji} ${esc(p.name)}</div><div class="rc-items">${p.items.filter(x => !x.neutral).map(x => `<span class="pill" title="${esc(x.q)}">${esc(x.a)}</span>`).join('') || `<span class="mute">${L('rien', 'nothing')}</span>`}</div></div>`).join('') || `<p class="mute">${L('Pas de joueurs', 'No players')}</p>`}</div>
+      <div class="card"><h3 style="margin-bottom:10px">🧮 ${L2('Totaux', 'Totals')}</h3>
+        ${d.totals.map(t => `<div class="rc-total"><div class="mute" style="font-size:13px">${esc(t.q)}</div>${t.items.map(([a, n]) => `<div class="row" style="justify-content:space-between"><span>${esc(a)}</span><b>× ${n}</b></div>`).join('')}</div>`).join('') || `<p class="mute">${L('Rien à compter', 'Nothing to count')}</p>`}</div>
+    </div>
+    <div class="row" style="justify-content:center"><button class="btn" data-h="replay">🔁 ${L('Rejouer avec les mêmes joueurs', 'Play again, same players')}</button><button class="btn ghost" data-h="editor">✏️ ${L("Retour à l'éditeur", 'Back to editor')}</button></div>
+  </div>`;
+}
+
 function hostPodium(){
+  if(G.endView === 'recap') return hostRecap();
   const R = ranked(), TS = teamScores();
   const slot = (p, h, medal, bg, delay) => p ? `<div class="pod"><div class="who" style="animation-delay:${delay}ms"><span class="em">${p.emoji}</span><div class="nm">${esc(p.name)}</div><div class="sc">${fmt(p.score)} pts</div></div>
     <div class="block" data-h2="${h}" style="background:${bg}">${medal}</div></div>` : '<div class="pod"></div>';
   return `<div class="center" style="justify-content:flex-start;padding-top:30px">
+    ${G.quiz.endScreen === 'both' || Object.keys(G.log || {}).length ? `<div style="align-self:flex-end">${endToggle()}</div>` : ''}
     <h1>🎉 ${L('Fin de partie', 'Game over')}</h1>
     ${TS ? `<div class="pill" style="font-size:18px;padding:10px 18px;border-color:${TS[0].color}">${L('Équipe gagnante', 'Winning team')} : <b style="color:${TS[0].color}">${esc(TS[0].name)}</b> · ${fmt(TS[0].score)} pts</div>` : ''}
     <div class="podium">
@@ -2330,7 +2407,7 @@ function renderPlayer(){
   const meP = S.players.find(p => p.id === ME.id);
   const inGame = ME.joined && meP;
   const answeredNow = S.answered.includes(ME.id) || (myAnswer && myAnswer.qi === S.qi);
-  const key = !inGame ? 'join' + JSON.stringify(S.teams) + S.lang + S.mode + ME.lang + S.theme : [S.phase, S.qi, answeredNow, S.lang, S.mode, ME.lang, S.theme, S.phase === 'lobby' ? S.players.length + (meP.team || '') : ''].join('|');
+  const key = !inGame ? 'join' + JSON.stringify(S.teams) + S.lang + S.mode + ME.lang + S.theme : [S.phase, S.qi, answeredNow, S.lang, S.mode, ME.lang, S.theme, S.endView, S.phase === 'lobby' ? S.players.length + (meP.team || '') : ''].join('|');
   if(key === playerKey) return;
   const typing = document.activeElement && ['nm','est','txt'].includes(document.activeElement.id);
   if(typing && key.startsWith('join') && playerKey.startsWith('join')) return;
@@ -2382,7 +2459,12 @@ function renderPlayer(){
       ${S.panelEnd ? `<div class="mini-timer" style="width:100%"><div id="panelBar"></div></div>` : ''}</div>
     ${S.q.showBoard ? playerBoard(meP, false) : ''}${reactFab(meP)}`;
   if(P === 'leaderboard') body = playerBoard(meP, false) + reactFab(meP);
-  if(P === 'podium'){
+  if(P === 'podium' && S.endView === 'recap'){
+    const mine = (S.recap && S.recap[ME.id]) || [];
+    body = `<div class="p-feedback" style="background:rgba(255,255,255,.06);flex:0"><div class="emo">📋</div><div class="big" style="font-size:28px">${L('Tes réponses', 'Your answers')}</div></div>
+      <div class="mini-lb">${mine.map(([q, a]) => `<div class="r" style="flex-direction:column;align-items:flex-start;gap:2px"><span class="mute" style="font-size:12px">${esc(q)}</span><span>${esc(a)}</span></div>`).join('') || `<p class="p-note">${L('Rien de choisi', 'Nothing chosen')}</p>`}</div>
+      ${reactBlock()}`;
+  } else if(P === 'podium'){
     const top = meP.rank <= 3;
     body = `<div class="p-feedback" style="background:${top ? 'linear-gradient(160deg,#F5C451,#D08A1E)' : 'rgba(255,255,255,.06)'}">
       <div class="emo">${['🥇','🥈','🥉'][meP.rank-1] || '🎈'}</div><div class="big">${ord(meP.rank)} ${L('sur', 'of')} ${S.players.length}</div><div class="pts">${fmt(meP.score)} pts</div>
