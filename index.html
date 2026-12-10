@@ -385,7 +385,7 @@ body.compact .p-wrap{padding-top:112px}
      V2 = Supabase Realtime (même API send/on, voir commentaire)
    ========================================================= */
 
-const APP_VERSION = '2026-12-10a'; // à changer à chaque mise en ligne : les téléphones en retard se rechargent seuls
+const APP_VERSION = '2026-12-10c'; // à changer à chaque mise en ligne : les téléphones en retard se rechargent seuls
 const $ = (s, el = document) => el.querySelector(s);
 let LANG = 'fr';                                   // langue de l'interface affichée (partie en cours)
 const L = (fr, en) => LANG === 'en' ? en : fr;
@@ -1090,7 +1090,7 @@ function renderEditor(saved){
         <input data-f="trTitle" value="${esc(QUIZ.trTitle || '')}" placeholder="${langFlag(otherLang(QUIZ))} ${esc(QUIZ.title)}" class="grow" title="Titre ${langName(otherLang(QUIZ))}"></div>
       <div class="row" style="margin-top:14px">
         <label class="toggle"><input type="checkbox" data-f="teams" ${t.enabled ? 'checked' : ''}> Jouer en équipes</label>
-        <select data-f="endScreen" style="width:auto;margin-left:auto" title="Écran de fin">${[['podium','🏆 Fin : podium'],['recap','📋 Fin : récap des réponses'],['both','🏆 + 📋 Fin : podium puis récap']].map(([k, l]) => `<option value="${k}" ${(QUIZ.endScreen || 'podium') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <select data-f="endScreen" style="width:auto;margin-left:auto" title="Écran de fin">${[['podium','🏁 Fin : classement seul'],['recap','🏁 Fin : classement + réponses de chacun']].map(([k, l]) => `<option value="${k}" ${((QUIZ.endScreen === 'recap') ? 'recap' : 'podium') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
         <select data-f="theme" style="width:auto" title="Ambiance">${Object.entries(THEMES).map(([k,v]) => `<option value="${k}" ${QUIZ.theme === k ? 'selected':''}>${v.label}</option>`).join('')}</select>
         ${t.enabled ? `<select data-f="teamCount" style="width:auto">${[2,3,4].map(n => `<option ${t.list.length === n ? 'selected':''} value="${n}">${n} équipes</option>`).join('')}</select>` : ''}
       </div>
@@ -2058,13 +2058,13 @@ function hostClicks(e){
     hostModal(`<h2>⚙️ ${L('Partie', 'Game')}</h2>
       ${G.phase === 'lobby' ? `<span class="lbl">Langue</span><div class="row" data-keep>${[['fr','🇫🇷 Français'],['en','🇬🇧 English'],['both','🇫🇷🇬🇧 Les deux']].map(([k, l]) => `<button class="btn sm ${m === k ? 'warm' : 'ghost'}" data-h="lang" data-l="${k}">${l}</button>`).join('')}</div>
         <button class="btn ghost" data-h="bots">🤖 +5 bots de test</button>` : ''}
-      ${G.phase !== 'podium' ? `<button class="btn ghost" data-h="msg">📣 Afficher un message</button>` : `<button class="btn ghost" data-h="recapmodal">📋 Récap complet</button><button class="btn ghost" data-h="replay">🔁 Rejouer avec les mêmes joueurs</button>`}
+      ${G.phase !== 'podium' ? `<button class="btn ghost" data-h="msg">📣 Afficher un message</button>` : `<button class="btn ghost" data-h="recapmodal">📋 Récap complet</button><button class="btn ghost" data-h="endview" data-v="${G.endView === 'recap' ? 'podium' : 'recap'}">${G.endView === 'recap' ? '🙈 Masquer les réponses aux joueurs' : '👁 Montrer leurs réponses aux joueurs'}</button><button class="btn ghost" data-h="replay">🔁 Rejouer avec les mêmes joueurs</button>`}
       <button class="btn ghost" data-h="bigscreen">🖥️ Passer en mode grand écran</button>
       <button class="btn ghost" data-h="quitc">🚪 Quitter la partie</button>`); }
   if(a === 'quitc'){ if(confirm('Quitter la partie ? Les joueurs seront déconnectés.')){ G.phase = 'podium'; transport && transport.send(publicState()); store.del('quiz-host-game'); keepAwake(false); const hb = document.getElementById('hostbar'); if(hb) hb.remove(); document.body.classList.remove('compact'); G = null; transport && transport.close(); transport = null; stopTimers(); renderStrip(false); location.hash = 'host'; route(); } }
   if(a === 'recapmodal'){ const d = recapData(); hostModal(`<h2>📋 ${L('Récap des réponses', 'Answers recap')}</h2>
       <div class="row" data-keep><button class="btn sm" data-h="copyrecap">📋 Copier</button><button class="btn sm ghost" data-h="csvrecap">⬇️ Excel (CSV)</button>
-        <button class="btn sm ghost" data-h="endview" data-v="${G.endView === 'recap' ? 'podium' : 'recap'}">${G.endView === 'recap' ? '🏆 Podium sur les téléphones' : '📋 Récap sur les téléphones'}</button></div>
+        <button class="btn sm ghost" data-h="endview" data-v="${G.endView === 'recap' ? 'podium' : 'recap'}">${G.endView === 'recap' ? '🙈 Masquer les réponses aux joueurs' : '👁 Montrer leurs réponses aux joueurs'}</button></div>
       <h3 style="margin-top:8px">👤 Par personne</h3>${d.people.map(p => `<div class="rc-person"><div class="rc-name">${p.emoji} ${esc(p.name)}</div><div class="rc-items">${p.items.filter(x => !x.neutral).map(x => `<span class="pill">${esc(x.a)}</span>`).join('') || '<span class="mute">rien</span>'}</div></div>`).join('')}
       <h3 style="margin-top:12px">🧮 Totaux</h3>${d.totals.map(t => `<div class="rc-total"><div class="mute" style="font-size:13px">${esc(t.q)}</div>${t.items.map(([x, n]) => `<div class="row" style="justify-content:space-between"><span>${esc(x)}</span><b>× ${n}</b></div>`).join('')}</div>`).join('') || '<p class="mute">Rien à compter</p>'}`); }
   if(a === 'closeOvl'){ G.overlay = null; changed(false); }
@@ -2391,7 +2391,7 @@ function downloadCSV(){
   document.body.appendChild(l); l.click(); l.remove();
 }
 function endToggle(){
-  return `<div class="row" style="gap:6px">${[['podium','🏆 Podium'],['recap','📋 Récap']].map(([k, l]) => `<button class="btn sm ${G.endView === k ? 'warm' : 'ghost'}" data-h="endview" data-v="${k}">${l}</button>`).join('')}</div>`;
+  return `<div class="row" style="gap:6px">${[['podium','🏆 Podium'],['recap','📋 Récap + réponses']].map(([k, l]) => `<button class="btn sm ${G.endView === k ? 'warm' : 'ghost'}" data-h="endview" data-v="${k}" title="${k === 'recap' ? 'Affiche aussi leurs réponses sur les téléphones' : 'Classement seul'}">${l}</button>`).join('')}</div>`;
 }
 function hostRecap(){
   const d = recapData();
@@ -2401,8 +2401,11 @@ function hostRecap(){
     <div class="recap">
       <div class="card"><h3 style="margin-bottom:10px">👤 ${L2('Par personne', 'Per person')}</h3>
         ${d.people.map(p => `<div class="rc-person"><div class="rc-name">${p.emoji} ${esc(p.name)}</div><div class="rc-items">${p.items.filter(x => !x.neutral).map(x => `<span class="pill" title="${esc(x.q)}">${esc(x.a)}</span>`).join('') || `<span class="mute">${L('rien', 'nothing')}</span>`}</div></div>`).join('') || `<p class="mute">${L('Pas de joueurs', 'No players')}</p>`}</div>
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      <div class="card" style="max-height:34vh"><h3 style="margin-bottom:10px">🏆 ${L2('Classement général', 'Final leaderboard')} · ${Object.keys(G.players).length}</h3>
+        ${ranked().map(p => `<div class="row" style="padding:4px 0"><b style="width:34px">${['🥇','🥈','🥉'][p.rank-1] || p.rank}</b><span>${p.emoji}</span><span class="grow">${esc(p.name)}</span><b>${fmt(p.score)}</b></div>`).join('')}</div>
       <div class="card"><h3 style="margin-bottom:10px">🧮 ${L2('Totaux', 'Totals')}</h3>
-        ${d.totals.map(t => `<div class="rc-total"><div class="mute" style="font-size:13px">${esc(t.q)}</div>${t.items.map(([a, n]) => `<div class="row" style="justify-content:space-between"><span>${esc(a)}</span><b>× ${n}</b></div>`).join('')}</div>`).join('') || `<p class="mute">${L('Rien à compter', 'Nothing to count')}</p>`}</div>
+        ${d.totals.map(t => `<div class="rc-total"><div class="mute" style="font-size:13px">${esc(t.q)}</div>${t.items.map(([a, n]) => `<div class="row" style="justify-content:space-between"><span>${esc(a)}</span><b>× ${n}</b></div>`).join('')}</div>`).join('') || `<p class="mute">${L('Rien à compter', 'Nothing to count')}</p>`}</div></div>
     </div>
     <div class="row" style="justify-content:center"><button class="btn" data-h="replay">🔁 ${L('Rejouer avec les mêmes joueurs', 'Play again, same players')}</button><button class="btn ghost" data-h="editor">✏️ ${L("Retour à l'éditeur", 'Back to editor')}</button></div>
   </div>`;
@@ -2586,16 +2589,22 @@ function renderPlayer(){
       ${S.panelEnd ? `<div class="mini-timer" style="width:100%"><div id="panelBar"></div></div>` : ''}</div>
     ${S.q.showBoard ? playerBoard(meP, false) : ''}${reactFab(meP)}`;
   if(P === 'leaderboard') body = playerBoard(meP, false) + reactFab(meP);
-  if(P === 'podium' && S.endView === 'recap'){
+  if(P === 'podium'){
+    const top = meP.rank <= 3, showAns = S.endView === 'recap';
     const mine = (S.recap && S.recap[ME.id]) || [];
-    body = `<div class="p-feedback" style="background:rgba(255,255,255,.06);flex:0"><div class="emo">📋</div><div class="big" style="font-size:28px">${L('Tes réponses', 'Your answers')}</div></div>
-      <div class="mini-lb">${mine.map(([q, a]) => `<div class="r" style="flex-direction:column;align-items:flex-start;gap:2px"><span class="mute" style="font-size:12px">${esc(q)}</span><span>${esc(a)}</span></div>`).join('') || `<p class="p-note">${L('Rien de choisi', 'Nothing chosen')}</p>`}</div>
+    body = `<div class="p-banner" style="background:${top ? 'linear-gradient(135deg,#F5C451,#D08A1E)' : 'linear-gradient(135deg,#4F46E5,#312E81)'}">
+        <span class="emo">${['🥇','🥈','🥉'][meP.rank-1] || '🎈'}</span>
+        <div><div class="t">${ord(meP.rank)} ${L('sur', 'of')} ${S.players.length}</div><div style="opacity:.9;font-size:14px">${L("Merci d'avoir joué !", 'Thanks for playing!')}</div></div>
+        <div class="pts">${fmt(meP.score)}</div></div>
+      ${S.teamScores ? `<p class="p-note">${L('Équipe gagnante', 'Winning team')} : <b style="color:#fff">${esc(S.teamScores[0].name)}</b></p>` : ''}
+      <p class="lbl" style="margin:6px 0 0">🏆 ${L('Classement général', 'Final leaderboard')} · ${S.players.length} ${L('joueurs', 'players')}</p>
+      ${location.hash.startsWith('#host') && G ? `<div class="row" style="gap:6px">
+        <button class="btn sm ${showAns ? 'ghost' : 'warm'}" data-h="endview" data-v="podium">🙈 ${L('Masquer les réponses', 'Hide answers')}</button>
+        <button class="btn sm ${showAns ? 'warm' : 'ghost'}" data-h="endview" data-v="recap">👁 ${L('Montrer les réponses à tous', 'Show answers to all')}</button></div>` : ''}
+      <div class="mini-lb">${S.players.map(p => `<div class="r ${p.id === ME.id ? 'me' : ''}"><span style="width:30px">${['🥇','🥈','🥉'][p.rank-1] || p.rank}</span><span>${p.emoji}</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</span><span>${fmt(p.score)}</span></div>`).join('')}</div>
+      ${showAns ? `<p class="lbl" style="margin:10px 0 0">📋 ${L('Tes réponses', 'Your answers')}</p>
+      <div class="mini-lb">${mine.map(([q, a]) => `<div class="r" style="flex-direction:column;align-items:flex-start;gap:2px"><span class="mute" style="font-size:12px">${esc(q)}</span><span>${esc(a)}</span></div>`).join('') || `<p class="p-note">${L('Rien de choisi', 'Nothing chosen')}</p>`}</div>` : ''}
       ${reactBlock()}`;
-  } else if(P === 'podium'){
-    const top = meP.rank <= 3;
-    body = `<div class="p-feedback" style="background:${top ? 'linear-gradient(160deg,#F5C451,#D08A1E)' : 'rgba(255,255,255,.06)'}">
-      <div class="emo">${['🥇','🥈','🥉'][meP.rank-1] || '🎈'}</div><div class="big">${ord(meP.rank)} ${L('sur', 'of')} ${S.players.length}</div><div class="pts">${fmt(meP.score)} pts</div>
-      ${S.teamScores ? `<p>${L('Équipe gagnante', 'Winning team')} : <b>${esc(S.teamScores[0].name)}</b></p>` : ''}<p style="opacity:.8">${L("Merci d'avoir joué !", 'Thanks for playing!')}</p>${reactBlock()}</div>`;
     if(top) setTimeout(() => confetti(140), 300);
   }
   const strip = phoneStrip();
