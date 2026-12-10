@@ -204,10 +204,10 @@ body.th-sexy .glow{display:block}
 .flyer.cross{animation:sleigh 9s linear forwards}
 .flyer.rise{top:auto;bottom:0;animation:rise 10s ease-in forwards}
 @keyframes rise{0%{transform:translate(0,30vh)}50%{transform:translate(6vw,-50vh) rotate(4deg)}100%{transform:translate(-4vw,-130vh) rotate(-4deg)}}
-.flyer.drop{animation:drop 10s ease-in-out forwards;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+.flyer.drop{animation:discoDrop 10s ease-in-out forwards;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
 .flyer.drop .cord{width:2px;height:22vh;background:linear-gradient(#999,#ddd)}
 .flyer.drop .big{animation:spin 2s linear infinite}
-@keyframes drop{0%{transform:translateY(-60vh)}20%{transform:translateY(0) rotate(6deg)}35%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}65%{transform:rotate(-4deg)}80%{transform:translateY(0) rotate(2deg)}100%{transform:translateY(-60vh)}}
+@keyframes discoDrop{0%{transform:translateY(-60vh)}20%{transform:translateY(0) rotate(6deg)}35%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}65%{transform:rotate(-4deg)}80%{transform:translateY(0) rotate(2deg)}100%{transform:translateY(-60vh)}}
 @keyframes spin{from{filter:hue-rotate(0deg) brightness(1.1)}to{filter:hue-rotate(360deg) brightness(1.3)}}
 .cheer{position:fixed;left:50%;top:38%;z-index:65;pointer-events:none;font-size:clamp(28px,8vw,46px);font-weight:700;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.5);animation:cheer 1.9s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes cheer{0%{transform:translate(-50%,0) scale(.3) rotate(-8deg);opacity:0}20%{transform:translate(-50%,0) scale(1.1) rotate(3deg);opacity:1}70%{transform:translate(-50%,-20px) scale(1);opacity:1}100%{transform:translate(-50%,-60px) scale(.9);opacity:0}}
@@ -349,6 +349,22 @@ a.logo{color:inherit;text-decoration:none}
 .hb-ic + .hb-ic{margin-left:0}
 .hb-main{width:100%;padding:11px;font-size:17px}
 body.compact .p-wrap{padding-top:112px}
+.mk{display:flex;flex-direction:column;gap:6px;width:100%}
+.mk-row{display:flex;align-items:center;gap:10px;padding-right:12px;min-height:46px;border-radius:12px;background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,.04));font-weight:700;overflow:hidden;animation:mkIn .5s cubic-bezier(.2,1.25,.4,1) both;font-variant-numeric:tabular-nums}
+.mk-pos{align-self:stretch;min-width:54px;display:grid;place-items:center;padding:0 14px 0 8px;font-size:19px;font-weight:800;font-style:italic;background:#3E63DD;clip-path:polygon(0 0,100% 0,80% 100%,0 100%)}
+.mk-row.p1 .mk-pos{background:linear-gradient(#FDE68A,#D08A1E);color:#3B2A05}
+.mk-row.p2 .mk-pos{background:linear-gradient(#F1F5F9,#94A3B8);color:#1E293B}
+.mk-row.p3 .mk-pos{background:linear-gradient(#F3C49B,#A8643A);color:#2D1606}
+.mk-em{font-size:24px}
+.mk-nm{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-nm small{opacity:.75;font-weight:600}
+.mk-gain{color:#86EFAC;font-size:13px}
+.mk-sc{min-width:52px;text-align:right}
+.mk-row.me{background:linear-gradient(90deg,#4F46E5,#9333EA);box-shadow:0 0 0 2px #fff inset;animation:mkIn .5s cubic-bezier(.2,1.25,.4,1) both,mePulse 1.6s ease-in-out 1.2s infinite}
+.mk.big .mk-row{min-height:58px;font-size:22px}
+.mk.big .mk-pos{font-size:24px;min-width:70px}
+@keyframes mkIn{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
+@keyframes mePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
 .kbd{font-size:12px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
 @media (max-width:700px){
   body{background-attachment:scroll}
@@ -385,7 +401,7 @@ body.compact .p-wrap{padding-top:112px}
      V2 = Supabase Realtime (même API send/on, voir commentaire)
    ========================================================= */
 
-const APP_VERSION = '2026-12-10c'; // à changer à chaque mise en ligne : les téléphones en retard se rechargent seuls
+const APP_VERSION = '2026-12-10d'; // à changer à chaque mise en ligne : les téléphones en retard se rechargent seuls
 const $ = (s, el = document) => el.querySelector(s);
 let LANG = 'fr';                                   // langue de l'interface affichée (partie en cours)
 const L = (fr, en) => LANG === 'en' ? en : fr;
@@ -2425,7 +2441,7 @@ function hostPodium(){
       ${slot(R[0], 220, '1', 'linear-gradient(#F5C451,#D08A1E)', 1500)}
       ${slot(R[2], 100, '3', 'linear-gradient(#E0A070,#A8643A)', 400)}
     </div>
-    ${R.length > 3 ? `<div class="card" style="width:100%;max-width:600px;text-align:left">${R.slice(3).map(p => `<div class="row" style="padding:6px 0"><b style="width:36px">${ord(p.rank)}</b><span>${p.emoji}</span><span class="grow">${esc(p.name)}</span><b>${fmt(p.score)}</b></div>`).join('')}</div>` : ''}
+    ${R.length > 3 ? `<div style="width:100%;max-width:720px">${mkBoard(R.slice(3), null, {big: true, delay: 2200})}</div>` : ''}
     <div class="row" style="justify-content:center"><button class="btn" data-h="replay">🔁 ${L('Rejouer avec les mêmes joueurs', 'Play again, same players')}</button><button class="btn ghost" data-h="editor">✏️ ${L("Retour à l'éditeur", 'Back to editor')}</button></div>
   </div>`;
 }
@@ -2597,11 +2613,11 @@ function renderPlayer(){
         <div><div class="t">${ord(meP.rank)} ${L('sur', 'of')} ${S.players.length}</div><div style="opacity:.9;font-size:14px">${L("Merci d'avoir joué !", 'Thanks for playing!')}</div></div>
         <div class="pts">${fmt(meP.score)}</div></div>
       ${S.teamScores ? `<p class="p-note">${L('Équipe gagnante', 'Winning team')} : <b style="color:#fff">${esc(S.teamScores[0].name)}</b></p>` : ''}
-      <p class="lbl" style="margin:6px 0 0">🏆 ${L('Classement général', 'Final leaderboard')} · ${S.players.length} ${L('joueurs', 'players')}</p>
+      <p class="lbl" style="margin:6px 0 0">🏁 ${L('Classement général', 'Final leaderboard')} · ${S.players.length} ${L('joueurs', 'players')}</p>
       ${location.hash.startsWith('#host') && G ? `<div class="row" style="gap:6px">
         <button class="btn sm ${showAns ? 'ghost' : 'warm'}" data-h="endview" data-v="podium">🙈 ${L('Masquer les réponses', 'Hide answers')}</button>
         <button class="btn sm ${showAns ? 'warm' : 'ghost'}" data-h="endview" data-v="recap">👁 ${L('Montrer les réponses à tous', 'Show answers to all')}</button></div>` : ''}
-      <div class="mini-lb">${S.players.map(p => `<div class="r ${p.id === ME.id ? 'me' : ''}"><span style="width:30px">${['🥇','🥈','🥉'][p.rank-1] || p.rank}</span><span>${p.emoji}</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</span><span>${fmt(p.score)}</span></div>`).join('')}</div>
+      ${mkBoard(S.players, ME.id, {delay: 300})}
       ${showAns ? `<p class="lbl" style="margin:10px 0 0">📋 ${L('Tes réponses', 'Your answers')}</p>
       <div class="mini-lb">${mine.map(([q, a]) => `<div class="r" style="flex-direction:column;align-items:flex-start;gap:2px"><span class="mute" style="font-size:12px">${esc(q)}</span><span>${esc(a)}</span></div>`).join('') || `<p class="p-note">${L('Rien de choisi', 'Nothing chosen')}</p>`}</div>` : ''}
       ${reactBlock()}`;
@@ -2727,13 +2743,21 @@ function playerReveal(me){
   return banner + `<div class="p-q">${esc(QQ().text)}</div>` + detail;
 }
 
+// classement façon fin de course : tous les joueurs, qui arrivent un par un
+function mkBoard(players, meId, opts = {}){
+  return `<div class="mk ${opts.big ? 'big' : ''}">${players.map((p, i) => `<div class="mk-row ${p.id === meId ? 'me' : ''} ${p.rank <= 3 ? 'p' + p.rank : ''}" style="animation-delay:${(opts.delay || 0) + i * 90}ms">
+      <span class="mk-pos">${ord(p.rank)}</span><span class="mk-em">${p.emoji}</span>
+      <span class="mk-nm">${esc(p.name)}${p.id === meId ? ` <small>(${L('toi', 'you')})</small>` : ''}</span>
+      ${p.lastGain && opts.gains ? `<span class="mk-gain">+${fmt(p.lastGain)}</span>` : ''}<span class="mk-sc">${fmt(p.score)}</span></div>`).join('')}</div>`;
+}
 function playerBoard(me, withReact = true){
   const top = S.players.slice(0, 5), inTop = top.some(p => p.id === ME.id);
   const row = p => `<div class="r ${p.id === ME.id ? 'me' : ''}"><span style="width:28px">${p.rank}</span><span>${p.emoji}</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</span><span>${fmt(p.score)}</span></div>`;
   const team = S.teamScores && S.teamScores.map((t,i) => `<div class="r"><span style="width:28px">${i+1}</span><span style="flex:1;color:${t.color}">${esc(t.name)}</span><span>${fmt(t.score)}</span></div>`).join('');
   return `<div class="p-banner" style="background:linear-gradient(135deg,#4F46E5,#312E81)"><span class="emo">🏆</span>
       <div><div class="t">${L('Tu es', "You're")} ${ord(me.rank)}</div><div style="opacity:.9;font-size:14px">${L('sur', 'of')} ${S.players.length} ${L('joueurs', 'players')}</div></div><div class="pts">${fmt(me.score)}</div></div>
-    <div class="mini-lb">${top.map(row).join('')}${inTop ? '' : `<div class="p-note">⋯</div>${row(me)}`}</div>
+    <p class="lbl" style="margin:4px 0 0">🏁 ${L('Classement', 'Leaderboard')} · ${S.players.length} ${L('joueurs', 'players')}</p>
+    ${mkBoard(S.players, ME.id, {gains: true, delay: 200})}
     ${team ? `<p class="lbl" style="margin-top:6px">${L('Équipes', 'Teams')}</p><div class="mini-lb">${team}</div>` : ''}
     ${withReact ? reactBlock() : ''}`;
 }
