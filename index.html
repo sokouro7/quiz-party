@@ -332,6 +332,23 @@ a.logo{color:inherit;text-decoration:none}
 .rc-items{display:flex;flex-wrap:wrap;gap:6px}
 .rc-total{padding:8px 0;border-bottom:1px solid var(--line)}
 @media (max-width:800px){.recap{grid-template-columns:1fr}}
+#pstrip{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(10,12,40,.6);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.12);scrollbar-width:none}
+#pstrip::-webkit-scrollbar{display:none}
+.ps-hint{flex:none;font-size:11px;color:var(--mute);writing-mode:vertical-rl;transform:rotate(180deg);align-self:center}
+.pav{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:58px;padding:4px 2px;border-radius:12px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pav .e{font-size:30px;line-height:1;animation:wiggle 2.4s ease-in-out infinite}
+.pav .n{font-size:11px;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#E0E7FF}
+.pav.me{background:rgba(99,102,241,.35)}
+.pav:active{transform:scale(.92)}
+.p-wrap.has-pstrip{padding-bottom:110px}
+.has-pstrip ~ .react-fab, .p-wrap.has-pstrip .react-fab{bottom:96px}
+#hostbar{position:fixed;top:0;left:0;right:0;z-index:30;padding:8px 10px;background:rgba(10,12,40,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.15);display:flex;flex-direction:column;gap:6px}
+.hb-row{display:flex;gap:6px;align-items:center}
+.hb-row .pill{font-size:12px;padding:4px 9px}
+.hb-ic{margin-left:auto;width:36px;height:32px;border-radius:10px;background:rgba(255,255,255,.1);font-size:16px}
+.hb-ic + .hb-ic{margin-left:0}
+.hb-main{width:100%;padding:11px;font-size:17px}
+body.compact .p-wrap{padding-top:112px}
 .kbd{font-size:12px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
 @media (max-width:700px){
   body{background-attachment:scroll}
@@ -368,7 +385,7 @@ a.logo{color:inherit;text-decoration:none}
      V2 = Supabase Realtime (même API send/on, voir commentaire)
    ========================================================= */
 
-const APP_VERSION = '2026-12-07d'; // à changer à chaque mise en ligne : les téléphones en retard se rechargent seuls
+const APP_VERSION = '2026-12-10a'; // à changer à chaque mise en ligne : les téléphones en retard se rechargent seuls
 const $ = (s, el = document) => el.querySelector(s);
 let LANG = 'fr';                                   // langue de l'interface affichée (partie en cours)
 const L = (fr, en) => LANG === 'en' ? en : fr;
@@ -425,6 +442,7 @@ async function loadImg(id){
   if(imgPending[id] && Date.now() - imgPending[id] < 4000) return null; imgPending[id] = Date.now();
   const v = await IDB.get(id); if(v){ IMG[id] = v; paintImg(id); } return v;
 }
+function sendToHost(m){ if(location.hash.startsWith('#host') && G) return hostOnMsg(m); transport && transport.send(m); }
 function requestImgs(ids){             // côté joueur : demande les photos manquantes au grand écran
   const now = Date.now(), need = [...new Set(ids)].filter(id => id && !IMG[id] && !(imgPending[id] && now - imgPending[id] < 5000));
   if(!need.length || !transport) return;
@@ -741,6 +759,38 @@ function cheer(text){
 }
 
 // Projectile (boule de neige / emoji) lancé par un joueur vers sa bulle sur le grand écran
+function flyProjectile(x0, y0, x1, y1, onHit){
+  const th = TH(CUR_THEME);
+  const el = document.createElement('div'); el.className = 'proj';
+  if(th.proj === 'snowball') el.innerHTML = '<div class="snowball"></div>';
+  else el.textContent = th.proj === 'emoji' ? rnd(th.burst) : th.proj;
+  document.body.appendChild(el);
+  const o = 16, xm = (x0 + x1) / 2, ym = Math.min(y0, y1) - 140;
+  el.animate([
+    {transform:`translate(${x0-o}px,${y0-o}px) scale(.5) rotate(0deg)`},
+    {transform:`translate(${xm-o}px,${ym-o}px) scale(1.15) rotate(200deg)`},
+    {transform:`translate(${x1-o}px,${y1-o}px) scale(1) rotate(380deg)`}], {duration:700, easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish = () => {
+    el.remove(); splat(x1, y1, th.splat); onHit && onHit();
+  };
+}
+// téléphones : la boule part de l'avatar du lanceur et atterrit sur celui de la cible (bandeau du bas)
+function phoneThrow(by, to){
+  if(!S) return;
+  const strip = document.getElementById('pstrip');
+  const find = id => strip && [...strip.querySelectorAll('[data-pid]')].find(e => e.dataset.pid === id);
+  const a = find(by), b = find(to);
+  const ra = a ? a.getBoundingClientRect() : {left: Math.random() * innerWidth, top: innerHeight + 30, width: 0, height: 0};
+  const rb = b ? b.getBoundingClientRect() : {left: innerWidth * (.2 + Math.random() * .6), top: innerHeight * .35, width: 0, height: 0};
+  if(a) a.animate([{transform:'translateY(0)'},{transform:'translateY(-10px) rotate(-12deg)'},{transform:'translateY(0)'}], {duration:300});
+  flyProjectile(ra.left + ra.width / 2, ra.top + ra.height / 2, rb.left + rb.width / 2, rb.top + rb.height / 2, () => {
+    if(b) b.animate([{transform:'scale(1)'},{transform:'scale(1.35) rotate(-12deg)'},{transform:'scale(1)'}], {duration:420});
+    if(to === (ME && ME.id) && by !== to){
+      const p = S.players.find(x => x.id === by);
+      navigator.vibrate && navigator.vibrate([30, 20, 70]);
+      cheer(`${TH(S.theme).react} ${p ? p.name : ''} ${L("t'a eu !", 'got you!')}`);
+    }
+  });
+}
 function spawnProjectile(id){
   const th = TH(CUR_THEME);
   const pick = sel => [...document.querySelectorAll(sel)].find(e => e.dataset.id === id);
@@ -1014,7 +1064,7 @@ let botTimers = [];
 function startHostMode(){
   const saved = store.get('quiz-host-game', null);
   if(saved && saved.phase !== 'lobby' && saved.phase !== 'podium' && !G){ renderEditor(saved); return; }
-  if(G && G.phase){ G.translating = false; connectHost(); return renderHost(); }
+  if(G && G.phase){ G.translating = false; connectHost(); if(G.compact){ HOSTME = HOSTME || store.get('quiz-host-me', null); } return renderHost(); }
   renderEditor(saved);
 }
 
@@ -1110,7 +1160,7 @@ function renderEditor(saved){
     if(a === 'trq'){ const q = qs[i]; TR_OPEN.add(q.id); b.disabled = true; b.textContent = 'Traduction...';
       fillTranslations(QUIZ, {overwrite:true, onlyIds:[q.id]}).then(() => { saveQuiz(); renderEditor(saved); }, err => { saveQuiz(); toast(err.message === 'quota' ? '⚠️ Limite gratuite atteinte aujourd\'hui' : '⚠️ Traduction impossible, vérifie la connexion'); renderEditor(saved); }); }
     if(a === 'launch') launchGame();
-    if(a === 'resume'){ G = saved; G.translating = false; connectHost(); renderHost(); }
+    if(a === 'resume'){ G = saved; G.translating = false; connectHost(); if(G.compact) setCompact(true); else renderHost(); }
     if(a === 'drop'){ store.del('quiz-host-game'); renderEditor(null); }
   };
   app.oninput = app.onchange = e => {
@@ -1650,7 +1700,8 @@ function launchGame(){
     phase:'lobby', qi:-1, players:{}, answers:{}, reveal:null, deadline:0, qStart:0, readyEnd:0, lang: QUIZ.lang || 'fr',
     log:{}, endView: QUIZ.endScreen === 'recap' ? 'recap' : 'podium'
   };
-  connectHost(); changed();
+  connectHost();
+  if(innerWidth < 760) setCompact(true); else changed();   // sur un téléphone : mode animateur-joueur directement
 }
 
 /* ---------- Connexion & état ---------- */
@@ -1670,7 +1721,7 @@ function hostOnMsg(m){
   if(m.kind === 'hello') return transport.send(publicState());
   if(m.kind === 'join') return addPlayer(m);
   if(m.kind === 'answer') return handleAnswer(m.id, m.qi, m.value);
-  if(m.kind === 'react') return onReact(m.id);
+  if(m.kind === 'react') return onReact(m.id, m.to);
   if(m.kind === 'getimg') return sendImgs(m.ids);
 }
 const imgSentAt = {};
@@ -1686,10 +1737,13 @@ async function sendImgs(ids){
   }
 }
 const lastReact = {};
-function onReact(id){
+function onReact(id, to){
   if(!G.players[id] || !['lobby','reveal','leaderboard','panel','podium'].includes(G.phase)) return;
   const now = Date.now(); if(now - (lastReact[id] || 0) < 300) return; lastReact[id] = now;
-  spawnProjectile(id);
+  const others = Object.keys(G.players).filter(x => x !== id);
+  const target = (to && G.players[to]) ? to : (others.length ? others[Math.floor(Math.random() * others.length)] : id);
+  transport && transport.send({from:'host', kind:'throw', by:id, to:target});   // tous les téléphones voient le lancer
+  if(G.compact) phoneThrow(id, target); else spawnProjectile(target);
 }
 
 function addPlayer({id, name, emoji, team}){
@@ -1738,7 +1792,7 @@ function publicState(){
   return {
     from:'host', kind:'state', room:G.room, title:G.quiz.title, phase:G.phase, qi:G.qi,
     v: APP_VERSION, imgAll: quizImgIds(G.quiz), lang: G.lang || 'fr', mode: G.mode || G.lang || 'fr',
-    alt: G.alt ? {lang: G.altLang, title: G.alt.title, q: (q && G.phase !== 'lobby') ? (a => ({text:a.text, choices:choicesOf(a), unit:a.unit || '', body:a.body || '', acc0:(a.accepted || [])[0] || ''}))(G.alt.questions[G.qi]) : null} : null, total:G.quiz.questions.length, qnum: G.qi >= 0 ? qNum(G.quiz, G.qi) : 0, qtotal: qTotal(G.quiz), panelEnd: G.panelEnd || 0, overlay: G.overlay || null, endView: G.endView || 'podium',
+    alt: G.alt ? {lang: G.altLang, title: G.alt.title, q: (q && G.phase !== 'lobby') ? (a => ({text:a.text, choices:choicesOf(a), unit:a.unit || '', body:a.body || '', acc0:(a.accepted || [])[0] || ''}))(G.alt.questions[G.qi]) : null} : null, total:G.quiz.questions.length, qnum: G.qi >= 0 ? qNum(G.quiz, G.qi) : 0, qtotal: qTotal(G.quiz), panelEnd: G.panelEnd || 0, overlay: G.overlay || null, endView: G.endView || 'podium', compact: !!G.compact,
     recap: G.phase === 'podium' && G.endView === 'recap' ? Object.fromEntries(recapData().people.map(p => [p.id, p.items.filter(x => !x.neutral).map(x => [x.q, x.a])])) : null, theme:G.quiz.theme || 'noel', hostNow:Date.now(), deadline:G.deadline, readyEnd:G.readyEnd,
     teams: G.quiz.teams.enabled ? G.quiz.teams.list : null,
     q: q && G.phase !== 'lobby' ? {type:q.type, scoring:q.scoring || '', imgs:q.imgs || [],
@@ -1908,9 +1962,59 @@ function qrSVG(text){
 }
 function joinLink(){ return location.href.split('#')[0] + '#join=' + G.room; }
 
+let HOSTME = null, wakeLock = null;
+async function keepAwake(on){ try{ if(on && 'wakeLock' in navigator && !wakeLock){ wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => wakeLock = null); } if(!on && wakeLock){ wakeLock.release(); wakeLock = null; } }catch(e){} }
+document.addEventListener('visibilitychange', () => { if(!document.hidden && G && G.compact) keepAwake(true); });
+function setCompact(on){
+  G.compact = on; playerKey = '';
+  if(on){
+    HOSTME = store.get('quiz-host-me', null) || {id:'host-' + uid(), name:'', emoji: EMOJIS[Math.floor(Math.random() * EMOJIS.length)], team:null, joined:false};
+    HOSTME.lang = HOSTME.lang || G.lang || 'fr';
+    if(HOSTME.joined && !G.players[HOSTME.id]) HOSTME.joined = false;
+    keepAwake(true);
+  } else { keepAwake(false); const hb = document.getElementById('hostbar'); if(hb) hb.remove(); document.body.classList.remove('compact'); }
+  changed();
+}
+function primaryLabel(){
+  const n = Object.keys(G.players).length, q = curQ(), last = G.qi >= G.quiz.questions.length - 1;
+  return {
+    lobby: G.translating ? L('Traduction...', 'Translating...') : `▶️ ${L("C'est parti !", "Let's go!")} · ${n}`,
+    ready: `⏭ ${L('Ouvrir les réponses', 'Open answers')}`,
+    question: `👁 ${L('Révéler', 'Reveal')} · ${Object.keys(G.answers).length}/${n}`,
+    reveal: q && q.board === false ? (last ? L('Fin 🎉', 'Finish 🎉') : L('Suite ➜', 'Next ➜')) : L('Classement ➜', 'Leaderboard ➜'),
+    leaderboard: last ? L('Fin 🎉', 'Finish 🎉') : L('Question suivante ➜', 'Next question ➜'),
+    panel: last ? L('Fin 🎉', 'Finish 🎉') : L('Continuer ➜', 'Continue ➜'),
+    podium: `📋 ${L('Récap complet', 'Full recap')}`
+  }[G.phase] || '➜';
+}
+function renderHostBar(){
+  let hb = document.getElementById('hostbar');
+  if(!hb){ hb = document.createElement('div'); hb.id = 'hostbar'; document.body.appendChild(hb); hb.addEventListener('click', hostClicks); }
+  document.body.classList.add('compact');
+  const dis = (G.phase === 'lobby' && (!Object.keys(G.players).length || G.translating));
+  hb.innerHTML = `<div class="hb-row"><span class="pill">🎤 ${esc(G.room)}</span><span class="pill">👥 ${Object.keys(G.players).length}</span>
+      <button class="hb-ic" data-h="invite" title="Inviter">📲</button><button class="hb-ic" data-h="hbmenu" title="Menu">⋯</button></div>
+    <button class="btn warm hb-main" data-h="${G.phase === 'podium' ? 'recapmodal' : 'primary'}" ${dis ? 'disabled' : ''}>${primaryLabel()}</button>`;
+  setNet(NET);
+}
+function hostModal(html){
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal" style="max-width:560px"><div class="row" style="justify-content:flex-end"><button class="icon-btn" data-x="close">✕</button></div>${html}</div>`;
+  document.body.appendChild(bg);
+  bg.addEventListener('click', e => { if(e.target === bg || e.target.closest('[data-x="close"]')) return bg.remove(); if(e.target.closest('[data-h]')){ hostClicks(e); if(!e.target.closest('[data-keep]')) bg.remove(); } });
+  return bg;
+}
+
 function renderHost(force = true){
   if(!G || !location.hash.startsWith('#host')) return;
   LANG = G.lang || 'fr';
+  if(G.compact){   // animateur sur téléphone : barre de commande + sa propre vue joueur
+    app.addEventListener('click', hostClicks);
+    renderHostBar(); renderStrip(false);
+    S = publicState(); clockOffset = 0; ME = HOSTME; lastStateAt = Date.now();
+    renderPlayer(); renderOverlay();
+    return;
+  }
   const key = G.phase + G.qi;
   if(!force && key === lastRenderKey){ patchHost(); return; }
   lastRenderKey = key;
@@ -1943,6 +2047,26 @@ function hostClicks(e){
   const a = b.dataset.h;
   if(a === 'primary') primaryAction();
   if(a === 'msg') openMsgMenu();
+  if(a === 'compact') setCompact(true);
+  if(a === 'bigscreen') setCompact(false);
+  if(a === 'invite') hostModal(`<h2>📲 ${L('Inviter', 'Invite')}</h2><div class="row" style="gap:18px;align-items:center">${qrSVG(joinLink())}<div><div class="code" style="font-size:56px">${esc(G.room)}</div></div></div>
+      <p class="mute" style="word-break:break-all;font-size:13px">${esc(joinLink())}</p>
+      <div class="row"><button class="btn sm" data-h="copy">📋 Copier le lien</button>${navigator.share ? `<button class="btn sm ghost" data-h="share">↗️ Partager</button>` : ''}</div>
+      <p class="mute" style="font-size:13px">⚠️ Garde cette page ouverte et ton écran allumé : c'est ton téléphone qui fait tourner la partie.</p>`);
+  if(a === 'share') navigator.share && navigator.share({title: G.quiz.title, text: `Rejoins le quiz ! Code ${G.room}`, url: joinLink()}).catch(() => {});
+  if(a === 'hbmenu'){ const m = G.mode || G.lang || 'fr';
+    hostModal(`<h2>⚙️ ${L('Partie', 'Game')}</h2>
+      ${G.phase === 'lobby' ? `<span class="lbl">Langue</span><div class="row" data-keep>${[['fr','🇫🇷 Français'],['en','🇬🇧 English'],['both','🇫🇷🇬🇧 Les deux']].map(([k, l]) => `<button class="btn sm ${m === k ? 'warm' : 'ghost'}" data-h="lang" data-l="${k}">${l}</button>`).join('')}</div>
+        <button class="btn ghost" data-h="bots">🤖 +5 bots de test</button>` : ''}
+      ${G.phase !== 'podium' ? `<button class="btn ghost" data-h="msg">📣 Afficher un message</button>` : `<button class="btn ghost" data-h="recapmodal">📋 Récap complet</button><button class="btn ghost" data-h="replay">🔁 Rejouer avec les mêmes joueurs</button>`}
+      <button class="btn ghost" data-h="bigscreen">🖥️ Passer en mode grand écran</button>
+      <button class="btn ghost" data-h="quitc">🚪 Quitter la partie</button>`); }
+  if(a === 'quitc'){ if(confirm('Quitter la partie ? Les joueurs seront déconnectés.')){ G.phase = 'podium'; transport && transport.send(publicState()); store.del('quiz-host-game'); keepAwake(false); const hb = document.getElementById('hostbar'); if(hb) hb.remove(); document.body.classList.remove('compact'); G = null; transport && transport.close(); transport = null; stopTimers(); renderStrip(false); location.hash = 'host'; route(); } }
+  if(a === 'recapmodal'){ const d = recapData(); hostModal(`<h2>📋 ${L('Récap des réponses', 'Answers recap')}</h2>
+      <div class="row" data-keep><button class="btn sm" data-h="copyrecap">📋 Copier</button><button class="btn sm ghost" data-h="csvrecap">⬇️ Excel (CSV)</button>
+        <button class="btn sm ghost" data-h="endview" data-v="${G.endView === 'recap' ? 'podium' : 'recap'}">${G.endView === 'recap' ? '🏆 Podium sur les téléphones' : '📋 Récap sur les téléphones'}</button></div>
+      <h3 style="margin-top:8px">👤 Par personne</h3>${d.people.map(p => `<div class="rc-person"><div class="rc-name">${p.emoji} ${esc(p.name)}</div><div class="rc-items">${p.items.filter(x => !x.neutral).map(x => `<span class="pill">${esc(x.a)}</span>`).join('') || '<span class="mute">rien</span>'}</div></div>`).join('')}
+      <h3 style="margin-top:12px">🧮 Totaux</h3>${d.totals.map(t => `<div class="rc-total"><div class="mute" style="font-size:13px">${esc(t.q)}</div>${t.items.map(([x, n]) => `<div class="row" style="justify-content:space-between"><span>${esc(x)}</span><b>× ${n}</b></div>`).join('')}</div>`).join('') || '<p class="mute">Rien à compter</p>'}`); }
   if(a === 'closeOvl'){ G.overlay = null; changed(false); }
   if(a === 'bots') addBots(5);
   if(a === 'lang') setGameLang(b.dataset.l);
@@ -2022,6 +2146,7 @@ function hostLobby(){
       <button class="btn ghost sm" data-h="copy">📋 Copier le lien</button>
       <button class="btn ghost sm" data-h="tab">📱 Ouvrir un onglet joueur</button>
       <button class="btn ghost sm" data-h="bots">🤖 +5 bots de test</button>
+      <button class="btn ghost sm" data-h="compact">📱 Animer depuis ce téléphone</button>
       ${T.enabled ? `<button class="btn ghost sm" data-h="balance">⚖️ Équilibrer les équipes</button>` : ''}
     </div>
     <p class="mute" style="font-size:14px;margin-top:-6px">${players.length ? `${TH(G.quiz.theme).react} ${L(`Les joueurs peuvent lancer ${TH(G.quiz.theme).projName} depuis leur téléphone`, `Players can throw ${TH(G.quiz.theme).projEn} from their phone`)}` : ''}</p>
@@ -2179,7 +2304,7 @@ function openMsgMenu(){
 }
 let ovlShownId = null, ovlDismissed = null;
 function renderOverlay(){
-  const isHost = location.hash.startsWith('#host');
+  const isHost = location.hash.startsWith('#host') && !(G && G.compact);
   LANG = isHost ? ((G && G.lang) || 'fr') : (S ? playerLang() : LANG);
   const o = isHost ? (G && G.overlay) : (S && S.overlay);
   let el = document.getElementById('ovl');
@@ -2368,6 +2493,7 @@ function startPlayer(code){
   if(transport) transport.close();
   transport = createTransport(code, 'player');
   transport.on(m => {
+    if(m && m.from === 'host' && m.kind === 'throw'){ phoneThrow(m.by, m.to); return; }
     if(m && m.from === 'host' && m.kind === 'img' && typeof m.data === 'string' && m.data.startsWith('data:image/')){ IMG[m.id] = m.data; delete imgPending[m.id]; paintImg(m.id); return; }
     if(m && m.from === '_net'){ transport.send({kind:'hello'}); if(ME.joined) transport.send({kind:'join', ...ME}); return; }
     if(!m || m.from !== 'host' || m.kind !== 'state' || m.room !== code) return;
@@ -2401,13 +2527,14 @@ function useAlt(){ return S && S.mode === 'both' && S.alt && ME && ME.lang === S
 function QQ(){ return useAlt() && S.alt.q ? {...S.q, ...S.alt.q} : S.q; }
 function playerLang(){ return S && S.mode === 'both' ? (ME.lang || S.lang || 'fr') : ((S && S.lang) || 'fr'); }
 function playerFx(){ const P = S.phase; fx({theme: S.theme, snow: {lobby:.8, podium:1, ready:.4, panel:.7}[P] ?? .25, sleigh: P === 'lobby' || P === 'podium', hills: P === 'lobby' || P === 'podium'}); }
-const saveMe = () => { sess.set('quiz-me-' + S.room, ME); sess.set('quiz-lastname', ME.name); };
+const saveMe = () => { if(location.hash.startsWith('#host')){ store.set('quiz-host-me', ME); return; } saveMe1(); };
+const saveMe1 = () => { sess.set('quiz-me-' + S.room, ME); sess.set('quiz-lastname', ME.name); };
 
 function renderPlayer(){
   const meP = S.players.find(p => p.id === ME.id);
   const inGame = ME.joined && meP;
   const answeredNow = S.answered.includes(ME.id) || (myAnswer && myAnswer.qi === S.qi);
-  const key = !inGame ? 'join' + JSON.stringify(S.teams) + S.lang + S.mode + ME.lang + S.theme : [S.phase, S.qi, answeredNow, S.lang, S.mode, ME.lang, S.theme, S.endView, S.phase === 'lobby' ? S.players.length + (meP.team || '') : ''].join('|');
+  const key = !inGame ? 'join' + JSON.stringify(S.teams) + S.lang + S.mode + ME.lang + S.theme : [S.phase, S.qi, answeredNow, S.lang, S.mode, ME.lang, S.theme, S.endView, S.phase === 'lobby' ? S.players.length + (meP.team || '') : '', ['reveal','leaderboard','panel','podium'].includes(S.phase) ? S.players.map(p => p.id + p.emoji).join() : ''].join('|');
   if(key === playerKey) return;
   const typing = document.activeElement && ['nm','est','txt'].includes(document.activeElement.id);
   if(typing && key.startsWith('join') && playerKey.startsWith('join')) return;
@@ -2420,7 +2547,7 @@ function renderPlayer(){
     const team = S.teams && S.teams.find(t => t.id === meP.team);
     body = `<div class="p-feedback" style="background:rgba(255,255,255,.05)"><div class="p-avatar" id="pAv">${meP.emoji}</div><div class="big">${L('Tu es dans la partie !', "You're in!")}</div>
       ${team ? `<div class="pill" style="border-color:${team.color};color:${team.color};font-size:16px">${esc(team.name)}</div>` : ''}
-      <p class="mute">${L(`${S.players.length} joueur${S.players.length > 1 ? 's' : ''} connecté${S.players.length > 1 ? 's' : ''}. Regarde le grand écran, ça va commencer.`, `${S.players.length} player${S.players.length > 1 ? 's' : ''} connected. Watch the big screen, it's about to start.`)}</p>
+      <p class="mute">${L(`${S.players.length} joueur${S.players.length > 1 ? 's' : ''} connecté${S.players.length > 1 ? 's' : ''}. ${S.compact ? 'Ça va bientôt commencer.' : 'Regarde le grand écran, ça va commencer.'}`, `${S.players.length} player${S.players.length > 1 ? 's' : ''} connected. ${S.compact ? "It's about to start." : "Watch the big screen, it's about to start."}`)}</p>
       ${reactBlock()}</div>`;
   }
   if(P === 'ready') body = `<div class="p-feedback" style="background:rgba(255,255,255,.05)"><p class="mute">Question ${S.qnum} / ${S.qtotal}</p><div class="pill">${TYPES[S.q.type].icon} ${tl(TYPES[S.q.type])}</div><div class="emo" style="animation:pulse 1s infinite">⏳</div><div class="p-q" style="font-size:22px">${esc(QQ().text)}</div><p class="mute">${L('Prépare-toi...', 'Get ready...')}</p></div>`;
@@ -2471,12 +2598,18 @@ function renderPlayer(){
       ${S.teamScores ? `<p>${L('Équipe gagnante', 'Winning team')} : <b>${esc(S.teamScores[0].name)}</b></p>` : ''}<p style="opacity:.8">${L("Merci d'avoir joué !", 'Thanks for playing!')}</p>${reactBlock()}</div>`;
     if(top) setTimeout(() => confetti(140), 300);
   }
-  app.innerHTML = `<div class="p-wrap">${head}${body}</div>`;
+  const strip = phoneStrip();
+  app.innerHTML = `<div class="p-wrap ${strip ? 'has-pstrip' : ''}">${head}${body}</div>${strip}`;
   playerFx();
   playerCelebrate(P, meP);
   requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('.p-res .bar').forEach(b => b.style.width = b.dataset.w + '%'), 80));
   app.onclick = e => {
     if(e.target.closest('#langSw')){ ME.lang = ME.lang === 'en' ? 'fr' : 'en'; sess.set('quiz-me-' + S.room, ME); LANG = playerLang(); ovlShownId = null; playerKey = ''; renderPlayer(); renderOverlay(); return; }
+    const pav = e.target.closest('[data-pid]');
+    if(pav){ const to = pav.dataset.pid;
+      if(to === ME.id){ pav.animate([{transform:'scale(1)'},{transform:'scale(1.2) rotate(10deg)'},{transform:'scale(1)'}], {duration:300}); return; }
+      const now = Date.now(); if(now - lastSent < 300) return; lastSent = now;
+      sendToHost({kind:'react', id:ME.id, to}); navigator.vibrate && navigator.vibrate(12); return; }
     const rb = e.target.closest('#reactBtn, .react-trigger'); if(rb) return sendReact(rb);
     const ml = e.target.closest('[data-ml]'); if(ml && MLINK){ MLINK.sel = +ml.dataset.ml; paintMatch(); return; }
     const mr = e.target.closest('[data-mr]'); if(mr && MLINK){
@@ -2504,7 +2637,7 @@ function sendAnswer(v){
   const now = Date.now() + clockOffset;
   myAnswer = {qi:S.qi, value:v, ms: now - (S.deadline - S.q.time * 1000)};
   sess.set('quiz-ans-' + S.room, myAnswer);
-  transport.send({kind:'answer', id:ME.id, qi:S.qi, value:v});
+  sendToHost({kind:'answer', id:ME.id, qi:S.qi, value:v});
   navigator.vibrate && navigator.vibrate(30);
   playerKey = ''; renderPlayer();
 }
@@ -2512,7 +2645,7 @@ function sendAnswer(v){
 function reactBlock(){
   const th = TH(S.theme);
   return `<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:6px"><button class="react-btn" id="reactBtn" aria-label="Lancer">${th.react}</button>
-    <p class="mute" style="font-size:14px;text-align:center">${L(`Touche pour lancer ${th.projName} sur le grand écran`, `Tap to throw ${th.projEn} at the big screen`)}</p></div>`;
+    <p class="mute" style="font-size:14px;text-align:center">${S.compact ? L(`Touche pour lancer ${th.projName} sur un ami au hasard, ou vise quelqu'un en bas`, `Tap to throw ${th.projEn} at a random friend, or aim at someone below`) : L(`Touche pour lancer ${th.projName} sur un ami (visible sur le grand écran)`, `Tap to throw ${th.projEn} at a friend (shown on the big screen)`)}</p></div>`;
 }
 let lastSent = 0;
 let celebrated = '';
@@ -2530,7 +2663,7 @@ function playerCelebrate(P, me){
 function sendReact(btn){
   const now = Date.now(); if(now - lastSent < 300) return; lastSent = now;
   { const r = btn.getBoundingClientRect(); emojiBurst(r.left + r.width / 2, r.top + r.height / 2, 3, [TH(S.theme).react]); }
-  transport.send({kind:'react', id:ME.id});
+  sendToHost({kind:'react', id:ME.id});
   navigator.vibrate && navigator.vibrate(15);
   btn.animate([{transform:'scale(1)'},{transform:'scale(.82) rotate(-12deg)'},{transform:'scale(1.08)'},{transform:'scale(1)'}], {duration:320});
 }
@@ -2595,6 +2728,10 @@ function playerBoard(me, withReact = true){
     ${team ? `<p class="lbl" style="margin-top:6px">${L('Équipes', 'Teams')}</p><div class="mini-lb">${team}</div>` : ''}
     ${withReact ? reactBlock() : ''}`;
 }
+function phoneStrip(){
+  if(!S || !['lobby','reveal','leaderboard','panel','podium'].includes(S.phase) || S.players.length < 2) return '';
+  return `<div id="pstrip"><span class="ps-hint">${TH(S.theme).react} ${L('Vise un ami', 'Aim at a friend')}</span>${S.players.map(p => `<button class="pav ${p.id === ME.id ? 'me' : ''}" data-pid="${esc(p.id)}"><span class="e">${p.emoji}</span><span class="n">${esc(p.id === ME.id ? L('toi', 'you') : p.name)}</span></button>`).join('')}</div>`;
+}
 function reactFab(me){ return `<button class="react-fab react-trigger" aria-label="Lancer">${TH(S.theme).react}<span class="me">${me.emoji}</span></button>`; }
 
 function playerJoin(){
@@ -2615,7 +2752,7 @@ function playerJoin(){
   $('#emo').onclick = e => { ME.emoji = EMOJIS[(EMOJIS.indexOf(ME.emoji) + 1) % EMOJIS.length]; e.target.textContent = ME.emoji; };
   document.querySelectorAll('[data-lg]').forEach(b => b.onclick = () => { ME.lang = b.dataset.lg; ME.name = $('#nm').value; LANG = playerLang(); playerKey = ''; playerJoin(); });
   document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { ME.team = b.dataset.t; ME.name = $('#nm').value; playerKey = ''; playerJoin(); });
-  const go = () => { const n = $('#nm').value.trim(); if(!n) return toast(L('Choisis un pseudo', 'Pick a nickname')); ME.name = n; ME.joined = true; ME.joinedAt = Date.now(); saveMe(); transport.send({kind:'join', ...ME}); playerKey = ''; };
+  const go = () => { const n = $('#nm').value.trim(); if(!n) return toast(L('Choisis un pseudo', 'Pick a nickname')); ME.name = n; ME.joined = true; ME.joinedAt = Date.now(); saveMe(); sendToHost({kind:'join', ...ME}); playerKey = ''; if(location.hash.startsWith('#host') && G) changed(); };
   $('#joinForm').onsubmit = e => { e.preventDefault(); $('#nm').blur(); go(); };
   $('#nm').oninput = e => { ME.name = e.target.value; };
   $('#nm').onfocus = () => setTimeout(() => $('#nm') && $('#nm').scrollIntoView({block:'center', behavior:'smooth'}), 300);
